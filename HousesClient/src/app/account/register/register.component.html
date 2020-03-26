@@ -1,0 +1,12 @@
+<div class="container">
+    <div class="row">
+        <span>{{validation}}</span>
+        <app-input [(ngModel)]="model.UserName" title="User Name"></app-input>
+        <app-input [(ngModel)]="model.FirstName" title="First Name"></app-input>
+        <app-input [(ngModel)]="model.LastName" title="Last Name"></app-input>
+        <app-address [(ngModel)]="model.Address"></app-address>
+        <app-input [(ngModel)]="model.Password" title="Password" type="Password"></app-input>
+        <app-input [(ngModel)]="model.ConfirmPassword" title="Confirm" type="Password"></app-input>
+        <button class="dimondBtn" (click)="createUser();"><span>Create User</span></button>
+    </div>
+</div>

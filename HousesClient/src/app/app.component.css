@@ -1,0 +1,6 @@
+.backdrop {
+    background-image: linear-gradient( rgba(37, 206, 209, 0.45), rgba(255, 0, 0, 0.45)), url('../assets/house-background-image.jpeg');
+    background-size: cover;
+    height: 100vh;
+    background-position: center;
+}

@@ -1,0 +1,9 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.1</TargetFramework>
+  </PropertyGroup>  <ItemGroup>
+    <ProjectReference Include="..\Extensions\HousesProject.Extensions.csproj" />
+    <ProjectReference Include="..\HousesProject.DataAccess\HousesProject.DataAccess.csproj" />
+    <ProjectReference Include="..\Models\HousesProject.Models.csproj" />
+  </ItemGroup>
+</Project>

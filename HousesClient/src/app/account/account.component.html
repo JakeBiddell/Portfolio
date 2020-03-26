@@ -1,0 +1,6 @@
+<div class="loginMainPanel">
+    <h3 class="accountTitle">House Co.</h3>
+    <button [routerLink]="[{ outlets: { account: ['register'] } }]" type="button" class="btn btn-primary">register</button>
+    <a [routerLink]="[{ outlets: { account: ['login'] } }]" type="btn btn-primary">login</a>
+    <router-outlet name="account"></router-outlet>
+</div>
