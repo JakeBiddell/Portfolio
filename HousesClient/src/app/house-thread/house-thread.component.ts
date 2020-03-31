@@ -1,4 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { ApplicationState, PropertyThreadActions, PropertyThreadSelectors } from '../applicationStore';
+import { PropertyViewModel } from '../common';
 
 @Component({
   selector: 'app-house-thread',
@@ -6,10 +10,14 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./house-thread.component.css']
 })
 export class HouseThreadComponent implements OnInit {
+  properties$: Observable<PropertyViewModel[]>;
+  loading$: Observable<boolean>;
+  constructor(private store: Store<ApplicationState>) { }
 
-  constructor() { }
-
-  ngOnInit() {
+  ngOnInit(): void {
+    this.store.dispatch(new PropertyThreadActions.Load());
+    this.loading$ = this.store.select(PropertyThreadSelectors.GetPropertyThreadLoading);
+    this.properties$ = this.store.select(PropertyThreadSelectors.GetPropertyThreadEntities);
   }
 
 }

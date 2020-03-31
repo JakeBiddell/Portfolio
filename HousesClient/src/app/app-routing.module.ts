@@ -4,6 +4,7 @@ import { AccountComponent } from './account/account.component';
 import { RegisterComponent } from './account/register/register.component';
 import { LoginComponent } from './account/login/login.component';
 import { AddPropertyComponent } from './add-property/add-property.component';
+import { HouseThreadComponent } from './house-thread/house-thread.component';
 
 
 const routes: Routes = [
@@ -15,7 +16,8 @@ const routes: Routes = [
       { path: 'login', component: LoginComponent, outlet: 'account' },
     ]
   },
-  { path: 'AddProperty', component: AddPropertyComponent }
+  { path: 'AddProperty', component: AddPropertyComponent },
+  { path: 'PropertyThread', component: HouseThreadComponent }
 ];
 
 @NgModule({

@@ -1,62 +1,63 @@
-import * as AppActions from '../actions';
-import { ePropertyThreadActionType } from 'src/app/common/Enums/ePropertyThreadActionType.enum';
-import { Property } from 'src/app/common/Models/Property';
+import { PropertyThreadActions } from '../actions';
+import { PropertyThreadActionTypes } from '../actionTypes';
+import { PropertyViewModel } from '../../common';
 
 export interface PropertyThreadState {
-    entities: { [id: string]: Property };
+    entities: PropertyViewModel[];
     loading: boolean;
     loaded: boolean;
 }
 
 export const intialState: PropertyThreadState = {
-    entities: {},
+    entities: [],
     loaded: false,
     loading: false,
 };
 
-const arrayToObject = (array: Property[], orignal: { [id: string]: Property }) => {
-    const properties: Property[] = array;
-    return properties.reduce(
-        (pEntities: { [id: string]: Property }, property: Property) => ({
-            ...pEntities,
-            [property.id]: property
-        }),
-        orignal
-    );
-};
+// const arrayToObject = (array: Property[], orignal: { [id: string]: Property }) => {
+//     const properties: Property[] = array;
+//     return properties.reduce(
+//         (pEntities: { [id: string]: Property }, property: Property) => ({
+//             ...pEntities,
+//             [property.id]: property
+//         }),
+//         orignal
+//     );
+// };
 
 export function PropertyThreadReducer(
     state: PropertyThreadState = intialState,
-    action: AppActions.PropertyThreadActions.ParentAction): PropertyThreadState {
+    action: PropertyThreadActions.PropertyThreadAction): PropertyThreadState {
     switch (action.type) {
-        case ePropertyThreadActionType.load:
+        case PropertyThreadActionTypes.load:
             return {
                 ...state,
                 loading: true,
+                loaded: false
             };
-        case ePropertyThreadActionType.Success:
+        case PropertyThreadActionTypes.Success:
             return {
                 ...state,
-                entities: arrayToObject(action.payload, {}),
+                entities: action.payload,
                 loading: false,
                 loaded: true,
             };
-        case ePropertyThreadActionType.failed:
+        case PropertyThreadActionTypes.failed:
             return {
                 ...state,
                 loading: false,
                 loaded: false,
             };
-        case ePropertyThreadActionType.loadMore:
+        case PropertyThreadActionTypes.loadMore:
             return {
                 ...state,
                 loading: false,
                 loaded: false,
             };
-        case ePropertyThreadActionType.loadMoreSuccess:
+        case PropertyThreadActionTypes.loadMoreSuccess:
             return {
                 ...state,
-                entities: arrayToObject(action.payload, state.entities),
+                entities: action.payload,
                 loading: false,
                 loaded: false,
             };

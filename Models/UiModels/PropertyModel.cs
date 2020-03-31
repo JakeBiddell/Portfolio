@@ -12,6 +12,6 @@ namespace HousesProject.Models.UiModels
         public string Description { get; set; }
 
         public Address Address { get; set; }
-        public uiUser Owner { get; set; }
+        public UserModel Owner { get; set; }
     }
 }

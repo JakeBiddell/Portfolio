@@ -5,8 +5,8 @@ namespace HousesProject.Extensions
 {
     public static class UsersExtensions
     {
-        public static uiUser ToUiModel(this User user)
-            => new uiUser()
+        public static UserModel ToUiModel(this User user)
+            => new UserModel()
             {
                 ID = user.ID,
                 Username = user.Username,

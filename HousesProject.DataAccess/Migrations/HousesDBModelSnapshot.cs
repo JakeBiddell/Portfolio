@@ -2,6 +2,7 @@
 using HousesProject.DataAccess;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace HousesProject.DataAccess.Migrations
@@ -13,9 +14,11 @@ namespace HousesProject.DataAccess.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.1.14-servicing-32113");
+                .HasAnnotation("ProductVersion", "2.1.14-servicing-32113")
+                .HasAnnotation("Relational:MaxIdentifierLength", 128)
+                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-            modelBuilder.Entity("HousesProject.Models.Address", b =>
+            modelBuilder.Entity("HousesProject.Models.DbModels.Address", b =>
                 {
                     b.Property<string>("ID")
                         .ValueGeneratedOnAdd();
@@ -37,7 +40,21 @@ namespace HousesProject.DataAccess.Migrations
                     b.ToTable("Addresses");
                 });
 
-            modelBuilder.Entity("HousesProject.Models.House", b =>
+            modelBuilder.Entity("HousesProject.Models.DbModels.Image", b =>
+                {
+                    b.Property<string>("ID")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("PropertyID");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("PropertyID");
+
+                    b.ToTable("Image");
+                });
+
+            modelBuilder.Entity("HousesProject.Models.DbModels.Property", b =>
                 {
                     b.Property<string>("ID")
                         .ValueGeneratedOnAdd();
@@ -56,10 +73,10 @@ namespace HousesProject.DataAccess.Migrations
 
                     b.HasIndex("OwnerID");
 
-                    b.ToTable("Houses");
+                    b.ToTable("Properties");
                 });
 
-            modelBuilder.Entity("HousesProject.Models.User", b =>
+            modelBuilder.Entity("HousesProject.Models.DbModels.User", b =>
                 {
                     b.Property<string>("ID")
                         .ValueGeneratedOnAdd();
@@ -81,20 +98,27 @@ namespace HousesProject.DataAccess.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("HousesProject.Models.House", b =>
+            modelBuilder.Entity("HousesProject.Models.DbModels.Image", b =>
                 {
-                    b.HasOne("HousesProject.Models.Address", "Address")
+                    b.HasOne("HousesProject.Models.DbModels.Property")
+                        .WithMany("Images")
+                        .HasForeignKey("PropertyID");
+                });
+
+            modelBuilder.Entity("HousesProject.Models.DbModels.Property", b =>
+                {
+                    b.HasOne("HousesProject.Models.DbModels.Address", "Address")
                         .WithMany()
                         .HasForeignKey("AddressID");
 
-                    b.HasOne("HousesProject.Models.User", "Owner")
+                    b.HasOne("HousesProject.Models.DbModels.User", "Owner")
                         .WithMany()
                         .HasForeignKey("OwnerID");
                 });
 
-            modelBuilder.Entity("HousesProject.Models.User", b =>
+            modelBuilder.Entity("HousesProject.Models.DbModels.User", b =>
                 {
-                    b.HasOne("HousesProject.Models.Address", "Address")
+                    b.HasOne("HousesProject.Models.DbModels.Address", "Address")
                         .WithMany()
                         .HasForeignKey("AddressID");
                 });

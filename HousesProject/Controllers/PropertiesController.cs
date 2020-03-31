@@ -1,9 +1,12 @@
-﻿using HousesProject.DataAccess;
+﻿using HousesProject.BusinessLogic;
 using HousesProject.Models.DbModels;
 using HousesProject.Models.UiModels;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace HousesProject.Controllers
 {
@@ -11,26 +14,18 @@ namespace HousesProject.Controllers
     [ApiController]
     public class PropertiesController : MasterController
     {
-        private readonly HousesDB db = new HousesDB();
-
-        [HttpGet]
-        public ActionResult<IEnumerable<string>> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
+        PropertyLogic logic = new PropertyLogic();
 
         [HttpPost("Add")]
-        public void AddHouse(PropertyModel model)
-        {
-            db.Properties.Add(new Property()
-            {
-                ID = new Guid().ToString(),
-                Owner = session.user,
-                Address = model.Address,
-                Title = model.Title,
-                Description = model.Description
-            });
-            db.SaveChanges();
-        }
+        public void AddHouse()
+            => logic.AddProperty(
+                model: JsonConvert.DeserializeObject<AddPropertyModel>(Request.Form["data"]),
+                user: session.user,
+                files: Request.Form.Files.Where(x => x.ContentType != "application/json").ToList()
+                );
+
+        [HttpGet("GetThread")]
+        public ActionResult GetThread()
+            => JSONResult(() => logic.GetProperties());
     }
 }

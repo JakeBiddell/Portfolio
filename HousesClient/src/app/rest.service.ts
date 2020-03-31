@@ -7,7 +7,7 @@ import {
 } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
-import { User, RegisterModel, LoginModel } from './common';
+import { User, RegisterModel, LoginModel, AddPropertyModel } from './common';
 
 const endpoint = 'https://localhost:44399/api/';
 
@@ -50,12 +50,10 @@ export class RestService {
     return this.http
       .post<User>(
         endpoint + `users/register`, model, {
-          headers: this.getHeaders(),
-          observe: 'response'
-        }
-      )
-      .pipe(
-        map(this.extractData));
+        headers: this.getHeaders(),
+        observe: 'response'
+      })
+      .pipe(map(this.extractData));
   }
 
   myDetails(): Observable<User> {
@@ -64,8 +62,30 @@ export class RestService {
         headers: this.getHeaders(),
         observe: 'response'
       })
-      .pipe(
-        map(this.extractData)
-      );
+      .pipe(map(this.extractData));
+  }
+
+  addProperty(model: AddPropertyModel, images: File[]): Observable<any> {
+    const data = new FormData();
+    data.append('data', JSON.stringify(model));
+    Array.from(images).map((file, index) => {
+      return data.append('file' + index, file, file.name);
+    });
+
+    return this.http
+      .post(endpoint + `Properties/Add`, data, {
+        headers: this.getHeaders().delete('Content-Type'),
+        observe: 'response'
+      })
+      .pipe(map(this.extractData));
+  }
+
+  getPropertyThread(): Observable<any> {
+    return this.http
+      .get<User>(endpoint + `Properties/GetThread`, {
+        headers: this.getHeaders(),
+        observe: 'response'
+      })
+      .pipe(map(this.extractData));
   }
 }

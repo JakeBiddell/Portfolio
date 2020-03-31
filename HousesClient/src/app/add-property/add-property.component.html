@@ -1,7 +1,12 @@
 <div class="formPage">
     <div class="formContent">
-        <app-input [(ngModel)]="property.title" title="Title"></app-input>
-
+        <app-input [(ngModel)]="property.Title" title="Title"></app-input>
+        <app-image-uploader [(ngModel)]="images"></app-image-uploader>
+        <app-input [(ngModel)]="property.Description" title="Description"></app-input>
+        <app-address [(ngModel)]="property.Address" title="Address"></app-address>
+        <app-spinner *ngIf="(loading$ | async); else elseBlock"></app-spinner>
+        <ng-template #elseBlock>
+            <button type="button" (click)="saveProperty()"></button>
+        </ng-template>
     </div>
-
 </div>

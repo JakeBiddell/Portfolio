@@ -1,6 +1,7 @@
 .backdrop {
-    background-image: linear-gradient( rgba(37, 206, 209, 0.45), rgba(255, 0, 0, 0.45)), url('../assets/house-background-image.jpeg');
+    background-image: linear-gradient( rgba(37, 206, 209, 0.45), rgba(255, 25, 45, 0.45)), url('../assets/house-background-image.jpeg');
     background-size: cover;
-    height: 100vh;
-    background-position: center;
+    height: calc(100vh - 56px);
+    background-position: center bottom;
+    overflow-y: auto;
 }

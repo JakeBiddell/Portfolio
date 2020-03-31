@@ -6,7 +6,7 @@ export interface Property {
     Title: string;
     Description: string;
     Address: Address;
-    Owner: User
+    Owner: User;
 }
 
 export const NewProperty = (): Property => ({
@@ -15,4 +15,4 @@ export const NewProperty = (): Property => ({
     Title: '',
     Description: '',
     Address: NewAddress()
-})
+});

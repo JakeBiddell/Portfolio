@@ -1,0 +1,13 @@
+<p>Images</p>
+<input id="imageFileInput" type="file" (change)="openFiles($event)" multiple="multiple" accept="image/*" />
+<div id="imageWrapper">
+    <div *ngFor="let image of images; let i = index" class="imageContainer">
+        <img class="image" id="blah" src="{{image}}" />
+        <a class="removeImage" (click)="removeImage(i)">
+            <fa-icon [icon]="faTrashAlt"></fa-icon>
+        </a>
+    </div>
+    <label for="imageFileInput" id="addImage">
+        <fa-icon [icon]="faPlusSquare"></fa-icon>
+    </label>
+</div>

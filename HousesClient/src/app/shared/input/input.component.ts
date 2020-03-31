@@ -22,6 +22,7 @@ export class InputComponent implements ControlValueAccessor {
     if (v !== this.localValue) {
       this.localValue = v;
       this.onChangeCallback(v);
+      this.onTouchedCallback();
     }
   }
 

@@ -1,0 +1,40 @@
+.dimondBtn {
+    padding: 0;
+    border: none;
+    width: 190px;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 20px solid #49b4c9;
+    position: relative;
+    background-color: transparent;
+}
+
+.dimondBtn::before {
+    padding: 0;
+    background-color: transparent;
+    content: " ";
+    top: 20px;
+    left: -40px;
+    position: absolute;
+    width: 190px;
+    border: none;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-top: 20px solid #1594ad;
+}
+
+.dimondBtn:hover {
+    filter: brightness(108%);
+    cursor: pointer;
+}
+
+.dimondBtn span {
+    background-color: transparent;
+    margin: -2px auto auto 0;
+    font-size: 26px;
+    transform: translate(-50%, 0);
+    position: absolute;
+    color: #eeeeee;
+    white-space: nowrap;
+}

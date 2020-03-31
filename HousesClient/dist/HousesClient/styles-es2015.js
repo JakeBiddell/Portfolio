@@ -338,7 +338,7 @@ if (content.locals) {
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\Users\jake.biddell\source\repos\HousesProject\HousesProject\HousesClient\src\styles.css */"./src/styles.css");
+module.exports = __webpack_require__(/*! C:\Users\jake.biddell\source\repos\Houses Project\HousesClient\src\styles.css */"./src/styles.css");
 
 
 /***/ })

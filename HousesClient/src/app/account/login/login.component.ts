@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { LoginModel, eUserActionTypes, errors, eLogInResult } from '../../common';
-import { ApplicationState, UserActions } from '../../applicationStore';
+import { LoginModel, errors, eLogInResult } from '../../common';
+import { ApplicationState, UserActions, UserActionTypes } from '../../applicationStore';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 
@@ -19,7 +19,7 @@ export class LoginComponent implements OnInit {
   constructor(private actions$: Actions, private store: Store<ApplicationState>) { }
 
   ngOnInit(): void {
-    this.actions$.pipe(ofType(eUserActionTypes.logInFailed))
+    this.actions$.pipe(ofType(UserActionTypes.logInFailed))
       .subscribe((action: UserActions.LogInFailed) => {
         switch (action.payload) {
           case eLogInResult.NullUserName:

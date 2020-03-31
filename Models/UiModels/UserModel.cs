@@ -2,7 +2,7 @@
 
 namespace HousesProject.Models.UiModels
 {
-    public class uiUser
+    public class UserModel
     {
         public string ID { get; set; }
         public string Username { get; set; }

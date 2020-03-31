@@ -3,7 +3,7 @@ import { Effect, Actions, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { switchMap, map, catchError, tap } from 'rxjs/operators';
 import { RestService } from '../../rest.service';
-import { eUserActionTypes } from '../../common';
+import { UserActionTypes } from '../actionTypes';
 import * as UserActions from '../actions/user.actions';
 import { ApplicationState } from '../reducers';
 import { Store } from '@ngrx/store';
@@ -12,7 +12,7 @@ import { Store } from '@ngrx/store';
 export class UserEffects {
   @Effect()
   logInAction$ = this.actions$.pipe(
-    ofType(eUserActionTypes.logIn),
+    ofType(UserActionTypes.logIn),
     switchMap((action: UserActions.LogIn) =>
       this.rest.logIn(action.payload).pipe(
         tap(() => this.store.dispatch(new UserActions.GetUser())),
@@ -24,7 +24,7 @@ export class UserEffects {
 
   @Effect()
   registerAction = this.actions$.pipe(
-    ofType(eUserActionTypes.register),
+    ofType(UserActionTypes.register),
     switchMap((action: UserActions.Register) =>
       this.rest.register(action.payload).pipe(
         map(() => [
@@ -37,7 +37,7 @@ export class UserEffects {
 
   @Effect()
   getUserAction = this.actions$.pipe(
-    ofType(eUserActionTypes.getUser),
+    ofType(UserActionTypes.getUser),
     switchMap((action: UserActions.GetUser) =>
       this.rest.myDetails().pipe(
         map(user => new UserActions.GetUserSuccess(user)),

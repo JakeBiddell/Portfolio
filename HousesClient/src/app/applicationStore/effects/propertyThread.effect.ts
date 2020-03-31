@@ -1,28 +1,24 @@
-// import { Injectable } from '@angular/core';
-// import { Actions, Effect, ofType } from '@ngrx/effects';
-// import { RestService } from '../../rest.service';
-// import { ePropertyThreadActionType } from 'src/app/common/Enums/ePropertyThreadActionType.enum';
-// import { switchMap, map, catchError } from 'rxjs/operators';
-// import * as propertyThreadActions from '../actions/propertyThread.action';
-// import { of } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { Actions, Effect, ofType } from '@ngrx/effects';
+import { of } from 'rxjs';
+import { switchMap, map, catchError } from 'rxjs/operators';
+import { PropertyThreadActions } from '../actions/';
+import { PropertyThreadActionTypes } from '../actionTypes/PropertyThread.actionTypes';
+import { RestService } from '../../rest.service';
 
-// @Injectable()
-// export class PropertyThreadEffects {
-//     constructor(private actions$: Actions, private rest: RestService) { }
+@Injectable()
+export class PropertyThreadEffects {
+    constructor(private actions$: Actions, private rest: RestService) { }
 
-//     @Effect()
-//     loadPropertyThread$ = this.actions$.pipe(
-//         ofType(ePropertyThreadActionType.load),
-//         switchMap(() => {
-//             return this.rest.logIn
-//         }).pipe(
+    @Effect()
+    GetThreadEffect$ = this.actions$.pipe(
+        ofType(PropertyThreadActionTypes.load),
+        switchMap((action: PropertyThreadActions.Load) =>
+            this.rest.getPropertyThread().pipe(
+                map(properties => new PropertyThreadActions.Success(properties)),
+                catchError(error => of(new PropertyThreadActions.Failed(error.error)))
+            )
+        )
+    );
 
-//         ),
-//         catchError(error => of(new propertyThreadActions.Failed(error)))
-//     )
-//         .pipe(switchMap(() => {
-//             return this.rest.logIn()
-//         }));
-// }
-
-
+}

@@ -1,0 +1,29 @@
+.mainImage {
+    height: 259px;
+    width: 400px;
+    object-position: center;
+    object-fit: cover;
+    float: left;
+}
+
+.nextImages {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    float: right;
+}
+
+.nextImages img {
+    width: 130px;
+    height: 85px;
+    object-fit: cover;
+}
+
+.nextImages img:not(:last-child) {
+    margin-bottom: 2px;
+}
+
+.imageContainer {
+    width: 532px;
+}

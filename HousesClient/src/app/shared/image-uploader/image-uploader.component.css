@@ -1,0 +1,94 @@
+#imageFileInput {
+    display: none;
+}
+
+#addImage {
+    position: absolute;
+    font-size: 50px;
+    color: #006a80;
+    cursor: pointer;
+    left: 20px;
+    stroke: #fff;
+    stroke-width: 5px;
+    display: none;
+}
+
+#addImage:only-child {
+    display: block;
+}
+
+#imageWrapper:hover>#addImage {
+    display: block;
+}
+
+#addImage:hover {
+    color: #0185a0;
+}
+
+#imageWrapper {
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-flex-wrap: nowrap;
+    -ms-flex-wrap: nowrap;
+    flex-wrap: nowrap;
+    -webkit-justify-content: flex-start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -webkit-align-content: space-between;
+    -ms-flex-line-pack: justify;
+    align-content: space-between;
+    -webkit-align-items: flex-start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    position: relative;
+    min-height: 60px;
+}
+
+.imageContainer {
+    -webkit-order: 0;
+    -ms-flex-order: 0;
+    order: 0;
+    -webkit-flex: 0 1 auto;
+    -ms-flex: 0 1 auto;
+    flex: 0 1 auto;
+    -webkit-align-self: auto;
+    -ms-flex-item-align: auto;
+    align-self: auto;
+    max-height: 160px;
+    width: auto;
+    position: relative;
+}
+
+.image {
+    max-height: 160px;
+    width: auto;
+}
+
+.removeImage {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    display: none;
+}
+
+.imageContainer:hover>.removeImage {
+    display: block;
+}
+
+.removeImage {
+    font-size: 30px;
+    color: rgb(246, 63, 87);
+    stroke: #000000;
+    stroke-width: 10px;
+}
+
+.removeImage:hover {
+    color: rgb(228, 15, 43);
+    cursor: pointer;
+}

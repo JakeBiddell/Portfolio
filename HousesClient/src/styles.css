@@ -5,53 +5,18 @@
     src: url('./assets/Tafelschrift.ttf');
 }
 
-.dimondBtn {
-    padding: 0;
-    border: none;
-    width: 190px;
-    height: 0;
-    border-left: 40px solid transparent;
-    border-right: 40px solid transparent;
-    border-bottom: 20px solid #49b4c9;
-    position: relative;
-    background-color: transparent;
+.formPage {
+    width: 70%;
+    background: linear-gradient( to right, transparent 0%, rgba(252, 234, 222, 0.8) 0.5%, rgba(252, 234, 222, 9) 30%, rgba(252, 234, 222, 9) 70%, rgba(252, 234, 222, 0.8) 99.5%, transparent 100%);
+    margin-left: auto;
+    margin-right: auto;
+    height: 100%;
+    padding: 70px 15%;
+    min-width: 320px;
 }
 
-.dimondBtn::before {
-    padding: 0;
-    background-color: transparent;
-    content: " ";
-    top: 20px;
-    left: -40px;
-    position: absolute;
-    width: 190px;
-    border: none;
-    border-left: 40px solid transparent;
-    border-right: 40px solid transparent;
-    border-top: 20px solid #1594ad;
-}
-
-.dimondBtn:hover {
-    filter: brightness(108%);
-    cursor: pointer;
-}
-
-.dimondBtn span {
-    background-color: transparent;
-    margin: -2px auto auto 0;
-    font-size: 26px;
-    transform: translate(-50%, 0);
-    position: absolute;
-    color: #eeeeee;
-    white-space: nowrap;
-}
-
-.navbar::after {
-    position: absolute;
-    content: '';
-    bottom: -20px;
-    right: 0;
-    height: 2px;
-    border-right: solid 100vw #f8f9fa;
-    border-bottom: solid 20px transparent;
+@media(max-width:740px) {
+    .formPage {
+        width: 85%;
+    }
 }

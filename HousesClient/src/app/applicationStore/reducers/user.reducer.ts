@@ -1,5 +1,6 @@
-import { User, eUserActionTypes } from '../../common';
+import { User } from '../../common';
 import { UserActionParent } from '../actions/user.actions';
+import { UserActionTypes } from '../actionTypes';
 
 export interface UserState {
   data: User;
@@ -18,59 +19,59 @@ export function UserReducer(
   action: UserActionParent
 ): UserState {
   switch (action.type) {
-    case eUserActionTypes.logIn:
+    case UserActionTypes.logIn:
       return {
         ...state,
         isLoggedIn: false,
         loading: true
       };
-    case eUserActionTypes.logInSuccess:
+    case UserActionTypes.logInSuccess:
       return {
         ...state,
         isLoggedIn: false,
         loading: false
       };
-    case eUserActionTypes.logInFailed:
+    case UserActionTypes.logInFailed:
       return {
         ...state,
         isLoggedIn: false,
         loading: false
       };
-    case eUserActionTypes.register:
+    case UserActionTypes.register:
       return {
         ...state,
         isLoggedIn: false,
         loading: true
       };
-    case eUserActionTypes.registerSuccess:
+    case UserActionTypes.registerSuccess:
       return {
         ...state,
         isLoggedIn: false,
         loading: true
       };
-    case eUserActionTypes.registerFailed:
+    case UserActionTypes.registerFailed:
       return {
         ...state,
         isLoggedIn: false,
         loading: false
       };
-    case eUserActionTypes.updateUser:
-    case eUserActionTypes.updateUserSuccess:
-    case eUserActionTypes.updateUserFailed:
-    case eUserActionTypes.getUser:
+    case UserActionTypes.updateUser:
+    case UserActionTypes.updateUserSuccess:
+    case UserActionTypes.updateUserFailed:
+    case UserActionTypes.getUser:
       return {
         ...state,
         isLoggedIn: false,
         loading: true
       };
-    case eUserActionTypes.getUserSuccess:
+    case UserActionTypes.getUserSuccess:
       return {
         ...state,
         data: action.payload,
         isLoggedIn: true,
         loading: false
       };
-    case eUserActionTypes.getUserFailed:
+    case UserActionTypes.getUserFailed:
       return {
         ...state,
         isLoggedIn: true,

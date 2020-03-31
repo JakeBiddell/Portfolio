@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { UserActions, ApplicationState } from '../../applicationStore';
-import { errors, eUserActionTypes, eRegisterResult, RegisterModel, NewRegisterModel } from '../../common';
+import { UserActions, ApplicationState, UserActionTypes } from '../../applicationStore';
+import { errors, eRegisterResult, RegisterModel, NewRegisterModel } from '../../common';
 import '../../common/Extensions/stringExtend';
 
 @Component({
@@ -17,7 +17,7 @@ export class RegisterComponent implements OnInit {
   validation = '';
   JSON2: JSON = JSON;
   ngOnInit(): void {
-    this.actions$.pipe(ofType(eUserActionTypes.registerFailed))
+    this.actions$.pipe(ofType(UserActionTypes.registerFailed))
       .subscribe((action: UserActions.RegisterFailed) => {
         switch (action.payload) {
           case eRegisterResult.UserNameTaken:

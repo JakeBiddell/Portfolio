@@ -1,0 +1,48 @@
+.propertyCard {
+    background-color: white;
+    max-width: 1000px;
+    margin: 30px auto;
+    height: 373px;
+    flex-direction: row;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    display: flex;
+    align-content: flex-start;
+}
+
+.propertyCardFooter {
+    flex: 0 1 auto;
+    height: 73px;
+    background-color: red;
+}
+
+#threadPage {
+    padding-top: 10px;
+}
+
+.cardContent {
+    max-width: 468px;
+    height: 259px;
+    padding: 20px;
+}
+
+.cardImages {
+    flex: 0 1 auto;
+    display: flex;
+    width: 532px;
+}
+
+.cardTitle {
+    font-size: 22px;
+}
+
+.cardDescription {
+    margin-top: 8px;
+    font-size: 14px;
+    height: 170px;
+    overflow: hidden;
+}
+
+.cardFooter {
+    min-width: 100%;
+}
