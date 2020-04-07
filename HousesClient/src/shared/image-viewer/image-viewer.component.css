@@ -1,0 +1,121 @@
+.mainImageContainer {
+    height: 100%;
+    width: calc(67.5% - 2px);
+    position: relative;
+    float: left;
+}
+
+.mainImage {
+    height: 259px;
+    width: 100%;
+    object-position: center;
+    object-fit: cover;
+}
+
+.fullScreen {
+    position: absolute;
+    color: #fff;
+    right: 15px;
+    top: 10px;
+    font-size: 26px;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.mainImageContainer:hover .fullScreen {
+    opacity: 1;
+}
+
+.nextImages {
+    width: 32.5%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    float: right;
+}
+
+.nextImages img {
+    height: 85px;
+    object-fit: cover;
+}
+
+.nextImages img:not(:last-child) {
+    margin-bottom: 2px;
+}
+
+.imageContainer {
+    position: relative;
+    width: 100%;
+}
+
+.changeImage {
+    width: 45px;
+    height: 259px;
+    position: absolute;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    display: flex;
+    transition: opacity 0.2s ease-in-out;
+    cursor: pointer;
+    bottom: 0;
+}
+
+.previousImage {
+    background-image: linear-gradient(to left, transparent, rgb(0, 48, 84, 0.8));
+}
+
+.nextImage {
+    background-image: linear-gradient(to right, transparent, rgb(0, 48, 84, 0.8));
+    right: 0;
+}
+
+.changeImage:hover {
+    opacity: 1;
+}
+
+.changeImage fa-icon {
+    color: white;
+}
+
+.nextImage fa-icon {
+    margin-left: 20px;
+}
+
+.previousImage fa-icon {
+    margin-right: 20px;
+}
+
+@media (max-width: 970px) {
+    .nextImages {
+        flex-direction: row;
+        width: 100%;
+        height: 200px;
+        position: relative;
+        height: 85px;
+        float: none;
+    }
+    .nextImages img {
+        width: calc(50% - 1px);
+        margin-right: 2px;
+        margin-bottom: 0;
+    }
+    .mainImageContainer {
+        height: calc(100% - 87px);
+        width: 100%;
+        float: none;
+        margin-bottom: 2px;
+    }
+    .changeImage {
+        height: 85px;
+    }
+}
+
+@media (max-width: 740px) {
+    .nextImages img {
+        width: calc(33.33% - 1.33px);
+    }
+}

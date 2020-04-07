@@ -1,0 +1,81 @@
+.fullscreenContainer {
+    background: rgb(43, 41, 83);
+    background: radial-gradient( circle, rgba(31, 38, 51, 1) 0%, rgba(31, 38, 51, 0.9) 60%, rgba(31, 38, 51, 0.8) 100%);
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 200;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.fullscreenContainer.open {
+    opacity: 1;
+}
+
+.imageSelector {
+    position: absolute;
+    width: 100%;
+    height: 20%;
+    background-color: rgba(37, 37, 37, 0.8);
+    bottom: 0;
+    min-height: 135px;
+}
+
+.imageSelectorContainer {
+    left: -10000vw;
+    position: absolute;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-content: stretch;
+    align-items: center;
+}
+
+.imageSelector img {
+    height: 60%;
+    width: 20vh;
+    object-fit: cover;
+    flex: 0 1 auto;
+    align-self: auto;
+    margin-left: 25px;
+    transition: height 1s;
+}
+
+.imageSelector img.selected {
+    height: 85%;
+}
+
+.mainImage {
+    width: 100vw;
+    height: 80vh;
+    max-height: calc(100vh - 135px);
+    object-fit: contain;
+}
+
+.padder {
+    transition: width 1s;
+}
+
+.exit {
+    position: absolute;
+    color: white;
+    right: 35px;
+    top: 20px;
+    font-size: 36px;
+    stroke: #000000;
+    stroke-width: 10px;
+    cursor: pointer;
+}
+
+.indexer {
+    position: absolute;
+    color: #fff;
+    ;
+    top: 4px;
+    left: 20px;
+}

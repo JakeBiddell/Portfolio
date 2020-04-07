@@ -113363,6 +113363,717 @@ configOrProject, errorFn) {
 
 /***/ }),
 
+/***/ "./node_modules/@ngrx/router-store/__ivy_ngcc__/fesm2015/router-store.js":
+/*!*******************************************************************************!*\
+  !*** ./node_modules/@ngrx/router-store/__ivy_ngcc__/fesm2015/router-store.js ***!
+  \*******************************************************************************/
+/*! exports provided: DEFAULT_ROUTER_FEATURENAME, DefaultRouterStateSerializer, MinimalRouterStateSerializer, NavigationActionTiming, ROUTER_CANCEL, ROUTER_CONFIG, ROUTER_ERROR, ROUTER_NAVIGATED, ROUTER_NAVIGATION, ROUTER_REQUEST, RouterStateSerializer, StoreRouterConnectingModule, getSelectors, routerCancelAction, routerErrorAction, routerNavigatedAction, routerNavigationAction, routerReducer, routerRequestAction, ɵngrx_modules_router_store_router_store_a, ɵngrx_modules_router_store_router_store_b */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "DEFAULT_ROUTER_FEATURENAME", function() { return DEFAULT_ROUTER_FEATURENAME; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "DefaultRouterStateSerializer", function() { return DefaultRouterStateSerializer; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "MinimalRouterStateSerializer", function() { return MinimalRouterStateSerializer; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "NavigationActionTiming", function() { return NavigationActionTiming; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ROUTER_CANCEL", function() { return ROUTER_CANCEL; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ROUTER_CONFIG", function() { return ROUTER_CONFIG; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ROUTER_ERROR", function() { return ROUTER_ERROR; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ROUTER_NAVIGATED", function() { return ROUTER_NAVIGATED; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ROUTER_NAVIGATION", function() { return ROUTER_NAVIGATION; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ROUTER_REQUEST", function() { return ROUTER_REQUEST; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "RouterStateSerializer", function() { return RouterStateSerializer; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "StoreRouterConnectingModule", function() { return StoreRouterConnectingModule; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getSelectors", function() { return getSelectors; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "routerCancelAction", function() { return routerCancelAction; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "routerErrorAction", function() { return routerErrorAction; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "routerNavigatedAction", function() { return routerNavigatedAction; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "routerNavigationAction", function() { return routerNavigationAction; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "routerReducer", function() { return routerReducer; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "routerRequestAction", function() { return routerRequestAction; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ɵngrx_modules_router_store_router_store_a", function() { return _ROUTER_CONFIG; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ɵngrx_modules_router_store_router_store_b", function() { return _createRouterConfig; });
+/* harmony import */ var _ngrx_store__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @ngrx/store */ "./node_modules/@ngrx/store/__ivy_ngcc__/fesm2015/store.js");
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ "./node_modules/@angular/core/__ivy_ngcc__/fesm2015/core.js");
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/router */ "./node_modules/@angular/router/__ivy_ngcc__/fesm2015/router.js");
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs/operators */ "./node_modules/rxjs/_esm2015/operators/index.js");
+/**
+ * @license NgRx 9.0.0
+ * (c) 2015-2018 Brandon Roberts, Mike Ryan, Rob Wormald, Victor Savkin
+ * License: MIT
+ */
+
+
+
+
+
+/**
+ * @fileoverview added by tsickle
+ * Generated from: modules/router-store/src/actions.ts
+ * @suppress {checkTypes,constantProperty,extraRequire,missingOverride,missingReturn,unusedPrivateMembers,uselessCode} checked by tsc
+ */
+/**
+ * An action dispatched when a router navigation request is fired.
+ * @type {?}
+ */
+
+
+
+const ROUTER_REQUEST = '@ngrx/router-store/request';
+/** @type {?} */
+const routerRequestAction = Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createAction"])(ROUTER_REQUEST, Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["props"])());
+/**
+ * An action dispatched when the router navigates.
+ * @type {?}
+ */
+const ROUTER_NAVIGATION = '@ngrx/router-store/navigation';
+/** @type {?} */
+const routerNavigationAction = Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createAction"])(ROUTER_NAVIGATION, Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["props"])());
+/**
+ * An action dispatched when the router cancels navigation.
+ * @type {?}
+ */
+const ROUTER_CANCEL = '@ngrx/router-store/cancel';
+/** @type {?} */
+const routerCancelAction = Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createAction"])(ROUTER_CANCEL, Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["props"])());
+/**
+ * An action dispatched when the router errors.
+ * @type {?}
+ */
+const ROUTER_ERROR = '@ngrx/router-store/error';
+/** @type {?} */
+const routerErrorAction = Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createAction"])(ROUTER_ERROR, Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["props"])());
+/**
+ * An action dispatched after navigation has ended and new route is active.
+ * @type {?}
+ */
+const ROUTER_NAVIGATED = '@ngrx/router-store/navigated';
+/** @type {?} */
+const routerNavigatedAction = Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createAction"])(ROUTER_NAVIGATED, Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["props"])());
+
+/**
+ * @fileoverview added by tsickle
+ * Generated from: modules/router-store/src/reducer.ts
+ * @suppress {checkTypes,constantProperty,extraRequire,missingOverride,missingReturn,unusedPrivateMembers,uselessCode} checked by tsc
+ */
+/**
+ * @template T
+ * @param {?} state
+ * @param {?} action
+ * @return {?}
+ */
+function routerReducer(state, action) {
+    // Allow compilation with strictFunctionTypes - ref: #1344
+    /** @type {?} */
+    const routerAction = (/** @type {?} */ (action));
+    switch (routerAction.type) {
+        case ROUTER_NAVIGATION:
+        case ROUTER_ERROR:
+        case ROUTER_CANCEL:
+            return {
+                state: routerAction.payload.routerState,
+                navigationId: routerAction.payload.event.id,
+            };
+        default:
+            return (/** @type {?} */ (state));
+    }
+}
+
+/**
+ * @fileoverview added by tsickle
+ * Generated from: modules/router-store/src/serializers/base.ts
+ * @suppress {checkTypes,constantProperty,extraRequire,missingOverride,missingReturn,unusedPrivateMembers,uselessCode} checked by tsc
+ */
+/**
+ * Simple router state.
+ * All custom router states / state serializers should have at least
+ * the properties of this interface.
+ * @record
+ */
+function BaseRouterStoreState() { }
+if (false) {}
+/**
+ * @abstract
+ * @template T
+ */
+class RouterStateSerializer {
+}
+if (false) {}
+
+/**
+ * @fileoverview added by tsickle
+ * Generated from: modules/router-store/src/serializers/default_serializer.ts
+ * @suppress {checkTypes,constantProperty,extraRequire,missingOverride,missingReturn,unusedPrivateMembers,uselessCode} checked by tsc
+ */
+/**
+ * @record
+ */
+function SerializedRouterStateSnapshot() { }
+if (false) {}
+class DefaultRouterStateSerializer {
+    /**
+     * @param {?} routerState
+     * @return {?}
+     */
+    serialize(routerState) {
+        return {
+            root: this.serializeRoute(routerState.root),
+            url: routerState.url,
+        };
+    }
+    /**
+     * @private
+     * @param {?} route
+     * @return {?}
+     */
+    serializeRoute(route) {
+        /** @type {?} */
+        const children = route.children.map((/**
+         * @param {?} c
+         * @return {?}
+         */
+        c => this.serializeRoute(c)));
+        return {
+            params: route.params,
+            paramMap: route.paramMap,
+            data: route.data,
+            url: route.url,
+            outlet: route.outlet,
+            routeConfig: route.routeConfig
+                ? {
+                    component: route.routeConfig.component,
+                    path: route.routeConfig.path,
+                    pathMatch: route.routeConfig.pathMatch,
+                    redirectTo: route.routeConfig.redirectTo,
+                    outlet: route.routeConfig.outlet,
+                }
+                : null,
+            queryParams: route.queryParams,
+            queryParamMap: route.queryParamMap,
+            fragment: route.fragment,
+            component: (/** @type {?} */ ((route.routeConfig
+                ? route.routeConfig.component
+                : undefined))),
+            root: (/** @type {?} */ (undefined)),
+            parent: (/** @type {?} */ (undefined)),
+            firstChild: children[0],
+            pathFromRoot: (/** @type {?} */ (undefined)),
+            children,
+        };
+    }
+}
+
+/**
+ * @fileoverview added by tsickle
+ * Generated from: modules/router-store/src/serializers/minimal_serializer.ts
+ * @suppress {checkTypes,constantProperty,extraRequire,missingOverride,missingReturn,unusedPrivateMembers,uselessCode} checked by tsc
+ */
+/**
+ * @record
+ */
+function MinimalActivatedRouteSnapshot() { }
+if (false) {}
+/**
+ * @record
+ */
+function MinimalRouterStateSnapshot() { }
+if (false) {}
+class MinimalRouterStateSerializer {
+    /**
+     * @param {?} routerState
+     * @return {?}
+     */
+    serialize(routerState) {
+        return {
+            root: this.serializeRoute(routerState.root),
+            url: routerState.url,
+        };
+    }
+    /**
+     * @private
+     * @param {?} route
+     * @return {?}
+     */
+    serializeRoute(route) {
+        /** @type {?} */
+        const children = route.children.map((/**
+         * @param {?} c
+         * @return {?}
+         */
+        c => this.serializeRoute(c)));
+        return {
+            params: route.params,
+            data: route.data,
+            url: route.url,
+            outlet: route.outlet,
+            routeConfig: route.routeConfig
+                ? {
+                    path: route.routeConfig.path,
+                    pathMatch: route.routeConfig.pathMatch,
+                    redirectTo: route.routeConfig.redirectTo,
+                    outlet: route.routeConfig.outlet,
+                }
+                : null,
+            queryParams: route.queryParams,
+            fragment: route.fragment,
+            firstChild: children[0],
+            children,
+        };
+    }
+}
+
+/**
+ * @fileoverview added by tsickle
+ * Generated from: modules/router-store/src/router_store_module.ts
+ * @suppress {checkTypes,constantProperty,extraRequire,missingOverride,missingReturn,unusedPrivateMembers,uselessCode} checked by tsc
+ */
+/** @enum {number} */
+const RouterState = {
+    Full: 0,
+    Minimal: 1,
+};
+/**
+ * @record
+ * @template T
+ */
+function StoreRouterConfig() { }
+if (false) {}
+/**
+ * @record
+ */
+function StoreRouterActionPayload() { }
+if (false) {}
+/** @enum {number} */
+const NavigationActionTiming = {
+    PreActivation: 1,
+    PostActivation: 2,
+};
+NavigationActionTiming[NavigationActionTiming.PreActivation] = 'PreActivation';
+NavigationActionTiming[NavigationActionTiming.PostActivation] = 'PostActivation';
+/** @type {?} */
+const _ROUTER_CONFIG = new _angular_core__WEBPACK_IMPORTED_MODULE_1__["InjectionToken"]('@ngrx/router-store Internal Configuration');
+/** @type {?} */
+const ROUTER_CONFIG = new _angular_core__WEBPACK_IMPORTED_MODULE_1__["InjectionToken"]('@ngrx/router-store Configuration');
+/** @type {?} */
+const DEFAULT_ROUTER_FEATURENAME = 'router';
+/**
+ * @param {?} config
+ * @return {?}
+ */
+function _createRouterConfig(config) {
+    return Object.assign({ stateKey: DEFAULT_ROUTER_FEATURENAME, serializer: MinimalRouterStateSerializer, navigationActionTiming: NavigationActionTiming.PreActivation }, config);
+}
+/** @enum {number} */
+const RouterTrigger = {
+    NONE: 1,
+    ROUTER: 2,
+    STORE: 3,
+};
+RouterTrigger[RouterTrigger.NONE] = 'NONE';
+RouterTrigger[RouterTrigger.ROUTER] = 'ROUTER';
+RouterTrigger[RouterTrigger.STORE] = 'STORE';
+/**
+ * Connects RouterModule with StoreModule.
+ *
+ * During the navigation, before any guards or resolvers run, the router will dispatch
+ * a ROUTER_NAVIGATION action, which has the following signature:
+ *
+ * ```
+ * export type RouterNavigationPayload = {
+ *   routerState: SerializedRouterStateSnapshot,
+ *   event: RoutesRecognized
+ * }
+ * ```
+ *
+ * Either a reducer or an effect can be invoked in response to this action.
+ * If the invoked reducer throws, the navigation will be canceled.
+ *
+ * If navigation gets canceled because of a guard, a ROUTER_CANCEL action will be
+ * dispatched. If navigation results in an error, a ROUTER_ERROR action will be dispatched.
+ *
+ * Both ROUTER_CANCEL and ROUTER_ERROR contain the store state before the navigation
+ * which can be used to restore the consistency of the store.
+ *
+ * Usage:
+ *
+ * ```typescript
+ * \@NgModule({
+ *   declarations: [AppCmp, SimpleCmp],
+ *   imports: [
+ *     BrowserModule,
+ *     StoreModule.forRoot(mapOfReducers),
+ *     RouterModule.forRoot([
+ *       { path: '', component: SimpleCmp },
+ *       { path: 'next', component: SimpleCmp }
+ *     ]),
+ *     StoreRouterConnectingModule.forRoot()
+ *   ],
+ *   bootstrap: [AppCmp]
+ * })
+ * export class AppModule {
+ * }
+ * ```
+ */
+class StoreRouterConnectingModule {
+    /**
+     * @param {?} store
+     * @param {?} router
+     * @param {?} serializer
+     * @param {?} errorHandler
+     * @param {?} config
+     */
+    constructor(store, router, serializer, errorHandler, config) {
+        this.store = store;
+        this.router = router;
+        this.serializer = serializer;
+        this.errorHandler = errorHandler;
+        this.config = config;
+        this.lastEvent = null;
+        this.routerState = null;
+        this.trigger = RouterTrigger.NONE;
+        this.stateKey = (/** @type {?} */ (this.config.stateKey));
+        this.setUpStoreStateListener();
+        this.setUpRouterEventsListener();
+    }
+    /**
+     * @template T
+     * @param {?=} config
+     * @return {?}
+     */
+    static forRoot(config = {}) {
+        return {
+            ngModule: StoreRouterConnectingModule,
+            providers: [
+                { provide: _ROUTER_CONFIG, useValue: config },
+                {
+                    provide: ROUTER_CONFIG,
+                    useFactory: _createRouterConfig,
+                    deps: [_ROUTER_CONFIG],
+                },
+                {
+                    provide: RouterStateSerializer,
+                    useClass: config.serializer
+                        ? config.serializer
+                        : config.routerState === 0 /* Full */
+                            ? DefaultRouterStateSerializer
+                            : MinimalRouterStateSerializer,
+                },
+            ],
+        };
+    }
+    /**
+     * @private
+     * @return {?}
+     */
+    setUpStoreStateListener() {
+        this.store
+            .pipe(Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["select"])((/** @type {?} */ (this.stateKey))), Object(rxjs_operators__WEBPACK_IMPORTED_MODULE_3__["withLatestFrom"])(this.store))
+            .subscribe((/**
+         * @param {?} __0
+         * @return {?}
+         */
+        ([routerStoreState, storeState]) => {
+            this.navigateIfNeeded(routerStoreState, storeState);
+        }));
+    }
+    /**
+     * @private
+     * @param {?} routerStoreState
+     * @param {?} storeState
+     * @return {?}
+     */
+    navigateIfNeeded(routerStoreState, storeState) {
+        if (!routerStoreState || !routerStoreState.state) {
+            return;
+        }
+        if (this.trigger === RouterTrigger.ROUTER) {
+            return;
+        }
+        if (this.lastEvent instanceof _angular_router__WEBPACK_IMPORTED_MODULE_2__["NavigationStart"]) {
+            return;
+        }
+        /** @type {?} */
+        const url = routerStoreState.state.url;
+        if (this.router.url !== url) {
+            this.storeState = storeState;
+            this.trigger = RouterTrigger.STORE;
+            this.router.navigateByUrl(url).catch((/**
+             * @param {?} error
+             * @return {?}
+             */
+            error => {
+                this.errorHandler.handleError(error);
+            }));
+        }
+    }
+    /**
+     * @private
+     * @return {?}
+     */
+    setUpRouterEventsListener() {
+        /** @type {?} */
+        const dispatchNavLate = this.config.navigationActionTiming ===
+            NavigationActionTiming.PostActivation;
+        /** @type {?} */
+        let routesRecognized;
+        this.router.events
+            .pipe(Object(rxjs_operators__WEBPACK_IMPORTED_MODULE_3__["withLatestFrom"])(this.store))
+            .subscribe((/**
+         * @param {?} __0
+         * @return {?}
+         */
+        ([event, storeState]) => {
+            this.lastEvent = event;
+            if (event instanceof _angular_router__WEBPACK_IMPORTED_MODULE_2__["NavigationStart"]) {
+                this.routerState = this.serializer.serialize(this.router.routerState.snapshot);
+                if (this.trigger !== RouterTrigger.STORE) {
+                    this.storeState = storeState;
+                    this.dispatchRouterRequest(event);
+                }
+            }
+            else if (event instanceof _angular_router__WEBPACK_IMPORTED_MODULE_2__["RoutesRecognized"]) {
+                routesRecognized = event;
+                if (!dispatchNavLate && this.trigger !== RouterTrigger.STORE) {
+                    this.dispatchRouterNavigation(event);
+                }
+            }
+            else if (event instanceof _angular_router__WEBPACK_IMPORTED_MODULE_2__["NavigationCancel"]) {
+                this.dispatchRouterCancel(event);
+                this.reset();
+            }
+            else if (event instanceof _angular_router__WEBPACK_IMPORTED_MODULE_2__["NavigationError"]) {
+                this.dispatchRouterError(event);
+                this.reset();
+            }
+            else if (event instanceof _angular_router__WEBPACK_IMPORTED_MODULE_2__["NavigationEnd"]) {
+                if (this.trigger !== RouterTrigger.STORE) {
+                    if (dispatchNavLate) {
+                        this.dispatchRouterNavigation(routesRecognized);
+                    }
+                    this.dispatchRouterNavigated(event);
+                }
+                this.reset();
+            }
+        }));
+    }
+    /**
+     * @private
+     * @param {?} event
+     * @return {?}
+     */
+    dispatchRouterRequest(event) {
+        this.dispatchRouterAction(ROUTER_REQUEST, { event });
+    }
+    /**
+     * @private
+     * @param {?} lastRoutesRecognized
+     * @return {?}
+     */
+    dispatchRouterNavigation(lastRoutesRecognized) {
+        /** @type {?} */
+        const nextRouterState = this.serializer.serialize(lastRoutesRecognized.state);
+        this.dispatchRouterAction(ROUTER_NAVIGATION, {
+            routerState: nextRouterState,
+            event: new _angular_router__WEBPACK_IMPORTED_MODULE_2__["RoutesRecognized"](lastRoutesRecognized.id, lastRoutesRecognized.url, lastRoutesRecognized.urlAfterRedirects, nextRouterState),
+        });
+    }
+    /**
+     * @private
+     * @param {?} event
+     * @return {?}
+     */
+    dispatchRouterCancel(event) {
+        this.dispatchRouterAction(ROUTER_CANCEL, {
+            storeState: this.storeState,
+            event,
+        });
+    }
+    /**
+     * @private
+     * @param {?} event
+     * @return {?}
+     */
+    dispatchRouterError(event) {
+        this.dispatchRouterAction(ROUTER_ERROR, {
+            storeState: this.storeState,
+            event: new _angular_router__WEBPACK_IMPORTED_MODULE_2__["NavigationError"](event.id, event.url, `${event}`),
+        });
+    }
+    /**
+     * @private
+     * @param {?} event
+     * @return {?}
+     */
+    dispatchRouterNavigated(event) {
+        /** @type {?} */
+        const routerState = this.serializer.serialize(this.router.routerState.snapshot);
+        this.dispatchRouterAction(ROUTER_NAVIGATED, { event, routerState });
+    }
+    /**
+     * @private
+     * @param {?} type
+     * @param {?} payload
+     * @return {?}
+     */
+    dispatchRouterAction(type, payload) {
+        this.trigger = RouterTrigger.ROUTER;
+        try {
+            this.store.dispatch({
+                type,
+                payload: Object.assign(Object.assign({ routerState: this.routerState }, payload), { event: this.config.routerState === 0 /* Full */
+                        ? payload.event
+                        : { id: payload.event.id, url: payload.event.url } }),
+            });
+        }
+        finally {
+            this.trigger = RouterTrigger.NONE;
+        }
+    }
+    /**
+     * @private
+     * @return {?}
+     */
+    reset() {
+        this.trigger = RouterTrigger.NONE;
+        this.storeState = null;
+        this.routerState = null;
+    }
+}
+StoreRouterConnectingModule.ɵmod = _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineNgModule"]({ type: StoreRouterConnectingModule });
+StoreRouterConnectingModule.ɵinj = _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineInjector"]({ factory: function StoreRouterConnectingModule_Factory(t) { return new (t || StoreRouterConnectingModule)(_angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵinject"](_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["Store"]), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵinject"](_angular_router__WEBPACK_IMPORTED_MODULE_2__["Router"]), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵinject"](RouterStateSerializer), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵinject"](_angular_core__WEBPACK_IMPORTED_MODULE_1__["ErrorHandler"]), _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵinject"](ROUTER_CONFIG)); } });
+/** @nocollapse */
+StoreRouterConnectingModule.ctorParameters = () => [
+    { type: _ngrx_store__WEBPACK_IMPORTED_MODULE_0__["Store"] },
+    { type: _angular_router__WEBPACK_IMPORTED_MODULE_2__["Router"] },
+    { type: RouterStateSerializer },
+    { type: _angular_core__WEBPACK_IMPORTED_MODULE_1__["ErrorHandler"] },
+    { type: undefined, decorators: [{ type: _angular_core__WEBPACK_IMPORTED_MODULE_1__["Inject"], args: [ROUTER_CONFIG,] }] }
+];
+/*@__PURE__*/ (function () { _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵsetClassMetadata"](StoreRouterConnectingModule, [{
+        type: _angular_core__WEBPACK_IMPORTED_MODULE_1__["NgModule"],
+        args: [{}]
+    }], function () { return [{ type: _ngrx_store__WEBPACK_IMPORTED_MODULE_0__["Store"] }, { type: _angular_router__WEBPACK_IMPORTED_MODULE_2__["Router"] }, { type: RouterStateSerializer }, { type: _angular_core__WEBPACK_IMPORTED_MODULE_1__["ErrorHandler"] }, { type: undefined, decorators: [{
+                type: _angular_core__WEBPACK_IMPORTED_MODULE_1__["Inject"],
+                args: [ROUTER_CONFIG]
+            }] }]; }, null); })();
+if (false) {}
+
+/**
+ * @fileoverview added by tsickle
+ * Generated from: modules/router-store/src/router_selectors.ts
+ * @suppress {checkTypes,constantProperty,extraRequire,missingOverride,missingReturn,unusedPrivateMembers,uselessCode} checked by tsc
+ */
+/**
+ * @template V
+ * @param {?} selectState
+ * @return {?}
+ */
+function getSelectors(selectState) {
+    /** @type {?} */
+    const selectRouterState = Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createSelector"])(selectState, (/**
+     * @param {?} router
+     * @return {?}
+     */
+    router => router && router.state));
+    /** @type {?} */
+    const selectCurrentRoute = Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createSelector"])(selectRouterState, (/**
+     * @param {?} routerState
+     * @return {?}
+     */
+    routerState => {
+        if (!routerState) {
+            return undefined;
+        }
+        /** @type {?} */
+        let route = routerState.root;
+        while (route.firstChild) {
+            route = route.firstChild;
+        }
+        return route;
+    }));
+    /** @type {?} */
+    const selectQueryParams = Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createSelector"])(selectCurrentRoute, (/**
+     * @param {?} route
+     * @return {?}
+     */
+    route => route && route.queryParams));
+    /** @type {?} */
+    const selectQueryParam = (/**
+     * @param {?} param
+     * @return {?}
+     */
+    (param) => Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createSelector"])(selectQueryParams, (/**
+     * @param {?} params
+     * @return {?}
+     */
+    params => params && params[param])));
+    /** @type {?} */
+    const selectRouteParams = Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createSelector"])(selectCurrentRoute, (/**
+     * @param {?} route
+     * @return {?}
+     */
+    route => route && route.params));
+    /** @type {?} */
+    const selectRouteParam = (/**
+     * @param {?} param
+     * @return {?}
+     */
+    (param) => Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createSelector"])(selectRouteParams, (/**
+     * @param {?} params
+     * @return {?}
+     */
+    params => params && params[param])));
+    /** @type {?} */
+    const selectRouteData = Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createSelector"])(selectCurrentRoute, (/**
+     * @param {?} route
+     * @return {?}
+     */
+    route => route && route.data));
+    /** @type {?} */
+    const selectUrl = Object(_ngrx_store__WEBPACK_IMPORTED_MODULE_0__["createSelector"])(selectRouterState, (/**
+     * @param {?} routerState
+     * @return {?}
+     */
+    routerState => routerState && routerState.url));
+    return {
+        selectCurrentRoute,
+        selectQueryParams,
+        selectQueryParam,
+        selectRouteParams,
+        selectRouteParam,
+        selectRouteData,
+        selectUrl,
+    };
+}
+
+/**
+ * @fileoverview added by tsickle
+ * Generated from: modules/router-store/src/index.ts
+ * @suppress {checkTypes,constantProperty,extraRequire,missingOverride,missingReturn,unusedPrivateMembers,uselessCode} checked by tsc
+ */
+
+/**
+ * @fileoverview added by tsickle
+ * Generated from: modules/router-store/public_api.ts
+ * @suppress {checkTypes,constantProperty,extraRequire,missingOverride,missingReturn,unusedPrivateMembers,uselessCode} checked by tsc
+ */
+
+/**
+ * @fileoverview added by tsickle
+ * Generated from: modules/router-store/index.ts
+ * @suppress {checkTypes,constantProperty,extraRequire,missingOverride,missingReturn,unusedPrivateMembers,uselessCode} checked by tsc
+ */
+
+/**
+ * Generated bundle index. Do not edit.
+ */
+
+
+
+//# sourceMappingURL=router-store.js.map
+
+/***/ }),
+
 /***/ "./node_modules/@ngrx/store-devtools/__ivy_ngcc__/fesm2015/store-devtools.js":
 /*!***********************************************************************************!*\
   !*** ./node_modules/@ngrx/store-devtools/__ivy_ngcc__/fesm2015/store-devtools.js ***!

@@ -6,6 +6,7 @@
     height: 2px;
     border-right: solid 100vw #FF8A5B;
     border-bottom: solid 20px transparent;
+    z-index: 100;
 }
 
 .navbar {

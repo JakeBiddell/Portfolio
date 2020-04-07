@@ -6,12 +6,12 @@
 }
 
 .formPage {
-    width: 70%;
-    background: linear-gradient( to right, transparent 0%, rgba(252, 234, 222, 0.8) 0.5%, rgba(252, 234, 222, 9) 30%, rgba(252, 234, 222, 9) 70%, rgba(252, 234, 222, 0.8) 99.5%, transparent 100%);
+    width: 60%;
+    background: linear-gradient( to right, transparent 0%, rgba(255, 255, 255, 0.8) 0.5%, rgba(255, 255, 255, 9) 30%, rgba(255, 255, 255, 9) 70%, rgba(255, 255, 255, 0.8) 99.5%, transparent 100%);
     margin-left: auto;
     margin-right: auto;
-    height: 100%;
-    padding: 70px 15%;
+    min-height: 100%;
+    padding: 70px 8%;
     min-width: 320px;
 }
 

@@ -1,0 +1,9 @@
+<div class="formPage">
+    <div class="formContent">
+        <h1>{{(property$ | async).Title}}</h1>
+        <div>
+            <span>{{(property$ | async).Address.Street}}, {{(property$ | async).Address.Town}}, {{(property$ | async).Address.County}}, {{(property$ | async).Address.Postcode}}</span>
+        </div>
+        <app-image-viewer [images]="(property$ | async).Images" [propertyID]="(property$ | async).ID"></app-image-viewer>
+    </div>
+</div>

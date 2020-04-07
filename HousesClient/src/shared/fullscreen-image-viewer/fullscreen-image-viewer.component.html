@@ -1,0 +1,17 @@
+<div class="fullscreenContainer" *ngIf="isOpen" [ngClass]="{'open': isVisible}">
+    <div class="content">
+        <img class="mainImage" src="https://housesstorage.blob.core.windows.net/housestoragecontainer/{{propertyID}}/{{images[selectedIndex]}}" draggable="false" />
+        <div class="imageSelector">
+            <div class="imageSelectorContainer">
+                <div class="padder" [style.width]="'calc(10050vw - (' + ((selectedIndex + 1) * 25) + 'px + ' + ((selectedIndex + 0.5) * 20) + 'vh))'">
+                </div>
+                <img *ngFor="let image of images;let i = index" (click)="selectImage(i)" [ngClass]="{'selected': i === selectedIndex}" src="https://housesstorage.blob.core.windows.net/housestoragecontainer/{{propertyID}}/{{images[i]}}" draggable="false" />
+                <div>.</div>
+            </div>
+            <span class="indexer">{{selectedIndex + 1}}/{{images.length}}</span>
+        </div>
+        <div class="exit" (click)="close()">
+            <fa-icon [icon]="faTimes"></fa-icon>
+        </div>
+    </div>
+</div>

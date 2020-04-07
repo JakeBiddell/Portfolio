@@ -1,0 +1,20 @@
+<div class="imageContainer">
+    <div class="mainImageContainer">
+        <img class="mainImage" src="https://housesstorage.blob.core.windows.net/housestoragecontainer/{{propertyID}}/{{images[currentImageIndex]}}" />
+        <div class="fullScreen" (click)="viewer.open()">
+            <fa-icon [icon]="faExpandArrowsAlt" class="fa"></fa-icon>
+        </div>
+    </div>
+    <div class="nextImages">
+        <img *ngFor="let index of nextImageIndexs" src="https://housesstorage.blob.core.windows.net/housestoragecontainer/{{propertyID}}/{{images[index]}}" (click)="selectImage(index)" draggable="false" />
+    </div>
+    <div class="changeImage nextImage" (click)="goToNextImage()">
+        <fa-icon [icon]="faChevronRight" class="fa"></fa-icon>
+    </div>
+    <div class="changeImage previousImage" (click)="goToPreviousImage()">
+        <fa-icon [icon]="faChevronLeft" class="fa"></fa-icon>
+    </div>
+    <div>
+        <app-fullscreen-image-viewer #viewer [images]="images" [propertyID]="propertyID" [selectedIndex]="currentImageIndex"></app-fullscreen-image-viewer>
+    </div>
+</div>

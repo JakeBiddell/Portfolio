@@ -2,12 +2,11 @@ import { Injectable } from '@angular/core';
 import {
   HttpClient,
   HttpHeaders,
-  HttpParams,
   HttpResponse
 } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
-import { map, catchError } from 'rxjs/operators';
-import { User, RegisterModel, LoginModel, AddPropertyModel } from './common';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { User, RegisterModel, LoginModel, AddPropertyModel } from '../common';
 
 const endpoint = 'https://localhost:44399/api/';
 

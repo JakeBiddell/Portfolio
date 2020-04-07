@@ -1,0 +1,23 @@
+<div id="threadPage">
+    <div *ngFor="let property of (properties$ | async); let i = index" class="propertyCard">
+        <app-image-viewer #imageViewer class="cardImages" [images]="property.Images" [propertyID]="property.ID"></app-image-viewer>
+        <div class="cardContent">
+            <h1 class="cardTitle">{{property.Title}}</h1>
+            <div>
+                <span>{{property.Address.Street}}, {{property.Address.Town}}, {{property.Address.County}},
+                    {{property.Address.Postcode}}</span>
+            </div>
+            <div class="cardDescription">
+                <span>{{property.Description}}</span>
+            </div>
+        </div>
+        <div class="cardFooter">
+            <div class="contentFooter">
+                <a [routerLink]="['/Properties', property.ID]" routerLinkActive="active">open</a>
+            </div>
+            <div class="cardPrice">
+                <span>£100,000</span>
+            </div>
+        </div>
+    </div>
+</div>

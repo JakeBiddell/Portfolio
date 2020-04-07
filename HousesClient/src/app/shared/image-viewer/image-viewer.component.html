@@ -1,6 +1,0 @@
-<div class="    ">
-    <img class="mainImage" src="https://housesstorage.blob.core.windows.net/housestoragecontainer/{{propertyID}}/{{images[currentImageIndex]}}" />
-    <div class="nextImages">
-        <img *ngFor="let index of nextImageIndexs" src="https://housesstorage.blob.core.windows.net/housestoragecontainer/{{propertyID}}/{{images[index]}}" (click)="selectImage(index)" draggable="false" />
-    </div>
-</div>
