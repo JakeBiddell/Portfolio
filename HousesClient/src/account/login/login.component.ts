@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { LoginModel, errors, eLogInResult } from '../../common';
-import { ApplicationState, UserActions, UserActionTypes } from '../../applicationStore';
-import { Actions, ofType } from '@ngrx/effects';
+import { ApplicationState, UserActions, UserActionTypes, UserSelectors } from '../../applicationStore';
 import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -15,13 +15,13 @@ export class LoginComponent implements OnInit {
     Password: ''
   };
   validation = '';
-
-  constructor(private actions$: Actions, private store: Store<ApplicationState>) { }
+  loginResult$: Observable<eLogInResult>;
+  constructor(private store: Store<ApplicationState>) { }
 
   ngOnInit(): void {
-    this.actions$.pipe(ofType(UserActionTypes.logInFailed))
-      .subscribe((action: UserActions.LogInFailed) => {
-        switch (action.payload) {
+    this.loginResult$ = this.store.select(UserSelectors.GetLogInResult);
+    this.loginResult$.subscribe((result: eLogInResult) => {
+        switch (result) {
           case eLogInResult.NullUserName:
             this.validation = errors.noUserName;
             break;

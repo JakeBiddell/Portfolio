@@ -1,6 +1,6 @@
 <div class="container">
     <div class="row">
-        <span>{{validation}}</span>
+        <span id="validationMessage">{{validation}}</span>
         <app-input [(ngModel)]="model.UserName" title="User Name"></app-input>
         <app-input [(ngModel)]="model.Password" title="Password" type="password"></app-input>
         <button class="dimondBtn" (click)="login();"><span>Log In</span></button>

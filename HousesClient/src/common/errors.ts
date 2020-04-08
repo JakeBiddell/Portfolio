@@ -9,5 +9,5 @@ export const errors = {
     passwordDoesNotMatch: 'Confirmation password does not match password.',
     userNameToShort: 'Username must be at least 8 Characters long',
     loginFailed: 'Log in failed, please try again.',
-    alreadyLoggedIn: ' You are already logged in.'
+    alreadyLoggedIn: 'You are already logged in.'
 };

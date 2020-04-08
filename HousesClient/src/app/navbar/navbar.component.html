@@ -26,7 +26,7 @@
     </div>
     <div *ngIf="(isLoggedIn$ | async)">
         <div class="nav-item dropdown" *ngIf="(isLoggedIn$ | async)">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a id="userDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {{(user$ | async).FirstName}} {{(user$ | async).LastName}}
             </a>
             <div class="dropdown-menu" aria-labelledby="navbarDropdown">

@@ -5,3 +5,4 @@ export const GetUserState = createFeatureSelector<fromUserReducer.UserState>('us
 export const GetUser = createSelector(GetUserState, fromUserReducer.GetUser);
 export const GetUserLoading = createSelector(GetUserState, fromUserReducer.GetUserLoading);
 export const GetUserLoggedIn = createSelector(GetUserState, fromUserReducer.GetUserLoggedIn);
+export const GetLogInResult = createSelector(GetUserState, fromUserReducer.GetLogInResult);
