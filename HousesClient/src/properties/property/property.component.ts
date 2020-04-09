@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { ApplicationState, PropertyThreadSelectors } from '../../applicationStore';
-import { PropertyViewModel } from 'src/common';
 import { Observable } from 'rxjs';
+
+import { ApplicationState, PropertyThreadSelectors } from 'src/applicationStore';
+import { PropertyViewModel } from 'src/common';
 
 @Component({
   selector: 'app-property',

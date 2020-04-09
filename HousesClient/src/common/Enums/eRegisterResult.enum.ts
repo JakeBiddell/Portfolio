@@ -1,4 +1,5 @@
 export enum eRegisterResult {
+    Unset = -1,
     Success = 0,
     UserNameTaken = 1,
     Failed = 2,

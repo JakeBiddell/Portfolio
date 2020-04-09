@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { UserActions, ApplicationState, UserActionTypes } from '../../applicationStore';
-import { errors, eRegisterResult, RegisterModel, NewRegisterModel } from '../../common';
-import '../../common/Extensions/stringExtend';
+import { Observable } from 'rxjs';
+
+import { UserActions, ApplicationState, UserSelectors } from 'src/applicationStore';
+import { errors, eRegisterResult, RegisterModel, NewRegisterModel } from 'src/common';
 
 @Component({
   selector: 'app-account-register',
@@ -12,46 +12,49 @@ import '../../common/Extensions/stringExtend';
 })
 
 export class RegisterComponent implements OnInit {
-  constructor(private actions$: Actions, private store: Store<ApplicationState>) { }
+  constructor(private store: Store<ApplicationState>) { }
   model: RegisterModel = NewRegisterModel();
+  registerResult$: Observable<eRegisterResult>;
   validation = '';
-  JSON2: JSON = JSON;
   ngOnInit(): void {
-    this.actions$.pipe(ofType(UserActionTypes.registerFailed))
-      .subscribe((action: UserActions.RegisterFailed) => {
-        switch (action.payload) {
-          case eRegisterResult.UserNameTaken:
-            this.validation = errors.UserNameTaken(this.model.UserName);
-            break;
-          case eRegisterResult.Failed:
-            this.validation = errors.somehingWentWrong;
-            break;
-          case eRegisterResult.PasswordNull:
-            this.validation = errors.noPassword;
-            break;
-          case eRegisterResult.UserNameNull:
-            this.validation = errors.noUserName;
-            break;
-          case eRegisterResult.PasswordTooShort:
-          case eRegisterResult.NoNumeric:
-          case eRegisterResult.NoSpecial:
-          case eRegisterResult.NoUpper:
-          case eRegisterResult.NoLower:
-            this.validation = errors.passwordCriteria;
-            break;
-        }
-      });
+    this.registerResult$ = this.store.select(UserSelectors.GetRegisterResult);
+    this.registerResult$.subscribe((result: eRegisterResult) => {
+      switch (result) {
+        case eRegisterResult.UserNameTaken:
+          this.validation = errors.UserNameTaken(this.model.UserName);
+          break;
+        case eRegisterResult.Failed:
+          this.validation = errors.somehingWentWrong;
+          break;
+        case eRegisterResult.PasswordNull:
+          this.validation = errors.noPassword;
+          break;
+        case eRegisterResult.UserNameNull:
+          this.validation = errors.noUserName;
+          break;
+        case eRegisterResult.PasswordTooShort:
+        case eRegisterResult.NoNumeric:
+        case eRegisterResult.NoSpecial:
+        case eRegisterResult.NoUpper:
+        case eRegisterResult.NoLower:
+          this.validation = errors.passwordCriteria;
+          break;
+      }
+    });
   }
 
   createUser() {
-    console.log(this.model);
     this.validation = '';
-    if (this.model.UserName.length < 8) {
+    if (this.model.UserName === '') {
+      this.validation = errors.noUserName;
+    } else if (this.model.Password === '') {
+      this.validation = errors.noPassword;
+    } else if (this.model.UserName.length < 8) {
       this.validation = errors.userNameToShort;
+    } else if (this.model.Password.length < 8) {
+      this.validation = errors.passwordToShort;
     } else if (this.model.Password !== this.model.ConfirmPassword) {
       this.validation = errors.passwordDoesNotMatch;
-    } else if (this.model.ConfirmPassword.length < 8) {
-      this.validation = errors.passwordToShort;
     } else if (!this.model.Password.ContainsUpper()
       || !this.model.Password.ContainsLower()
       || !this.model.Password.ContainsNumber()
@@ -61,4 +64,5 @@ export class RegisterComponent implements OnInit {
       this.store.dispatch(new UserActions.Register(this.model));
     }
   }
+
 }

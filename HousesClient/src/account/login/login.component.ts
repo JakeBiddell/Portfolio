@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { LoginModel, errors, eLogInResult } from '../../common';
-import { ApplicationState, UserActions, UserActionTypes, UserSelectors } from '../../applicationStore';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
+
+import { LoginModel, errors, eLogInResult } from 'src/common';
+import { ApplicationState, UserActions, UserSelectors } from 'src/applicationStore';
 
 @Component({
   selector: 'app-login',
@@ -21,21 +22,21 @@ export class LoginComponent implements OnInit {
   ngOnInit(): void {
     this.loginResult$ = this.store.select(UserSelectors.GetLogInResult);
     this.loginResult$.subscribe((result: eLogInResult) => {
-        switch (result) {
-          case eLogInResult.NullUserName:
-            this.validation = errors.noUserName;
-            break;
-          case eLogInResult.NullPassword:
-            this.validation = errors.noPassword;
-            break;
-          case eLogInResult.InvalidLogIn:
-            this.validation = errors.loginFailed;
-            break;
-          case eLogInResult.AlreadyLoggedIn:
-            this.validation = errors.alreadyLoggedIn;
-            break;
-        }
-      });
+      switch (result) {
+        case eLogInResult.NullUserName:
+          this.validation = errors.noUserName;
+          break;
+        case eLogInResult.NullPassword:
+          this.validation = errors.noPassword;
+          break;
+        case eLogInResult.InvalidLogIn:
+          this.validation = errors.loginFailed;
+          break;
+        case eLogInResult.AlreadyLoggedIn:
+          this.validation = errors.alreadyLoggedIn;
+          break;
+      }
+    });
   }
 
   login(): void {

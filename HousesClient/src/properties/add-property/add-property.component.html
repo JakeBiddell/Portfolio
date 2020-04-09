@@ -4,9 +4,9 @@
         <app-image-uploader [(ngModel)]="images"></app-image-uploader>
         <app-input [(ngModel)]="property.Description" title="Description"></app-input>
         <app-address [(ngModel)]="property.Address" title="Address"></app-address>
-        <app-spinner *ngIf="(loading$ | async); else elseBlock"></app-spinner>
+        <app-spinner id="spinner" *ngIf="(loading$ | async); else elseBlock"></app-spinner>
         <ng-template #elseBlock>
-            <button type="button" (click)="saveProperty()"></button>
+            <button id="saveButton" type="button" (click)="saveProperty()"></button>
         </ng-template>
     </div>
 </div>

@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { AddPropertyModel, NewAddProperty } from '../../common';
-import { ApplicationState, PropertyActions, PropertySelectors } from '../../applicationStore';
 import { Observable } from 'rxjs';
+
+import { ApplicationState, PropertyActions, PropertySelectors } from 'src/applicationStore';
+import { AddPropertyModel, NewAddProperty } from 'src/common';
 
 @Component({
   selector: 'app-add-property',
@@ -14,7 +15,6 @@ export class AddPropertyComponent implements OnInit {
   loading$: Observable<boolean>;
   images: File[] = [];
   saveProperty = () => {
-    console.log(this.property);
     this.store.dispatch(new PropertyActions.AddProperty(this.property, this.images));
   }
   constructor(private store: Store<ApplicationState>) { }

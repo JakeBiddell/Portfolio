@@ -1,4 +1,4 @@
-export * from './string';
-export * from './array';
-export * from './arrayExtend';
-export * from './stringExtend';
+import './arrayExtend';
+import './stringExtend';
+
+export {};

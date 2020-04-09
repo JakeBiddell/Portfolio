@@ -1,4 +1,5 @@
 export * from './Enums';
 export * from './models';
-export * from './Extensions';
+import './Extensions';
+
 export { errors } from './errors';

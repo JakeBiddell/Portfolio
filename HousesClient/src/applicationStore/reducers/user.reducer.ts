@@ -1,10 +1,11 @@
-import { User, eLogInResult } from '../../common';
+import { User, eLogInResult, eRegisterResult, errors } from '../../common';
 import { UserActionParent } from '../actions/user.actions';
 import { UserActionTypes } from '../actionTypes';
 
 export interface UserState {
   data: User;
   logInResult: eLogInResult;
+  registerResult: eRegisterResult;
   isLoggedIn: boolean;
   loading: boolean;
 }
@@ -14,6 +15,7 @@ export const intialState: UserState = {
   isLoggedIn: false,
   loading: false,
   logInResult: eLogInResult.Unset,
+  registerResult: eRegisterResult.Unset,
 };
 
 export function UserReducer(
@@ -51,13 +53,15 @@ export function UserReducer(
       return {
         ...state,
         isLoggedIn: false,
-        loading: true
+        loading: true,
+        registerResult: eRegisterResult.Unset,
       };
     case UserActionTypes.registerFailed:
       return {
         ...state,
         isLoggedIn: false,
-        loading: false
+        loading: false,
+        registerResult: action.payload,
       };
     case UserActionTypes.updateUser:
     case UserActionTypes.updateUserSuccess:
@@ -90,3 +94,4 @@ export const GetUser = (state: UserState) => state.data;
 export const GetUserLoggedIn = (state: UserState) => state.isLoggedIn;
 export const GetUserLoading = (state: UserState) => state.loading;
 export const GetLogInResult = (state: UserState) => state.logInResult;
+export const GetRegisterResult = (state: UserState) => state.registerResult;

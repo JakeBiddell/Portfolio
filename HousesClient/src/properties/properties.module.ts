@@ -1,10 +1,11 @@
-import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+
+import { AddPropertyComponent } from './add-property/add-property.component';
 import { HouseThreadComponent } from './house-thread/house-thread.component';
 import { PropertyComponent } from './property/property.component';
-import { AddPropertyComponent } from './add-property/add-property.component';
-import { SharedModule } from '../shared/shared.module';
+import { SharedModule } from 'src/shared/shared.module';
 
 const routes: Routes = [
   { path: '', component: HouseThreadComponent },

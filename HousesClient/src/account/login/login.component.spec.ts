@@ -3,7 +3,6 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ofType } from '@ngrx/effects';
 import { provideMockStore, MockStore } from '@ngrx/store/testing';
-import { Observable } from 'rxjs';
 
 import { LoginComponent } from './login.component';
 import { UserSelectors, UserActionTypes } from 'src/applicationStore';
@@ -11,7 +10,6 @@ import { eLogInResult, errors } from 'src/common';
 
 describe('LoginComponent', () => {
   // tslint:disable-next-line: prefer-const
-  let actions: Observable<any>;
   let component: LoginComponent;
   let fixture: ComponentFixture<LoginComponent>;
   let mockStore: MockStore;
@@ -73,7 +71,6 @@ describe('LoginComponent', () => {
     mockStore.overrideSelector(UserSelectors.GetLogInResult, eLogInResult.NullUserName);
     mockStore.refreshState();
     fixture.detectChanges();
-    console.log(getValidationMessage());
     expect(getValidationMessage()).toBe(errors.noUserName);
   });
 

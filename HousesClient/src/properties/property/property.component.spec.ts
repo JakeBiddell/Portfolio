@@ -1,16 +1,28 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { MockStore, provideMockStore } from '@ngrx/store/testing';
 
 import { PropertyComponent } from './property.component';
+import { PropertyThreadSelectors } from 'src/applicationStore';
+import { NewProperty } from 'src/common';
 
-describe('PropertyComponent', () => {
+fdescribe('PropertyComponent', () => {
   let component: PropertyComponent;
   let fixture: ComponentFixture<PropertyComponent>;
+  let mockStore: MockStore;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ PropertyComponent ]
+      declarations: [PropertyComponent],
+      providers: [
+        provideMockStore({
+          selectors: [
+            { selector: PropertyThreadSelectors.GetSelectedProperty, value: NewProperty() }
+          ]
+        })
+      ]
     })
-    .compileComponents();
+      .compileComponents();
+    mockStore = TestBed.inject(MockStore);
   }));
 
   beforeEach(() => {
