@@ -1,0 +1,50 @@
+.inputGroup {
+    width: 100%;
+    flex-wrap: nowrap;
+    display: flex;
+    position: relative;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.inputGroup>.inputGroupBegin {
+    padding: 2px 10px 1px 0;
+    transform: skewX(-30deg);
+    display: flex;
+    color: #006a80;
+    border-right: 1px solid #1594ad;
+    border-bottom: 1px solid #1594ad;
+    float: left;
+    flex: 0 1 auto;
+    white-space: nowrap;
+}
+
+.inputGroup>.inputGroupBegin>span {
+    transform: skewX(30deg);
+}
+
+.inputGroup>.inputGroupContent {
+    margin-left: 5px;
+    transform: skewX(-30deg);
+    display: flex;
+    border-top: 1px solid #1594ad;
+    border-left: 1px solid #1594ad;
+    width: 100%;
+    flex: 1 1 auto;
+}
+
+.inputGroup>.inputGroupContent>.inputGroupText {
+    color: #006a80;
+    margin: 3px 15px;
+    margin-bottom: 0px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    transform: skewX(30deg);
+    width: 100%;
+}
+
+.inputGroup .inputGroupText:focus {
+    outline: none;
+    border-bottom: 1px solid #1594ad !important;
+}

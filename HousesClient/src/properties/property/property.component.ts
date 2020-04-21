@@ -10,6 +10,7 @@ import { PropertyViewModel } from 'src/common';
   templateUrl: './property.component.html',
   styleUrls: ['./property.component.css']
 })
+
 export class PropertyComponent implements OnInit {
   property$: Observable<PropertyViewModel>;
   constructor(private store: Store<ApplicationState>) { }

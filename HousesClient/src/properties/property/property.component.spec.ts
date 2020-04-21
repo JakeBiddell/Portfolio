@@ -5,7 +5,7 @@ import { PropertyComponent } from './property.component';
 import { PropertyThreadSelectors } from 'src/applicationStore';
 import { NewProperty } from 'src/common';
 
-fdescribe('PropertyComponent', () => {
+describe('PropertyComponent', () => {
   let component: PropertyComponent;
   let fixture: ComponentFixture<PropertyComponent>;
   let mockStore: MockStore;
@@ -20,8 +20,7 @@ fdescribe('PropertyComponent', () => {
           ]
         })
       ]
-    })
-      .compileComponents();
+    }).compileComponents();
     mockStore = TestBed.inject(MockStore);
   }));
 

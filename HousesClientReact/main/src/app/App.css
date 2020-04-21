@@ -1,0 +1,28 @@
+.backdrop {
+    background-image: linear-gradient( rgba(37, 206, 209, 0.45), rgba(255, 25, 45, 0.45)), url('../assets/house-background-image.jpeg');
+    background-size: cover;
+    height: calc(100vh - 56px);
+    background-position: center bottom;
+    overflow-y: auto;
+}
+
+@font-face {
+    font-family: 'Tafelschrift';
+    src: url('../assets/Tafelschrift.ttf');
+}
+
+.formPage {
+    width: 60%;
+    background: linear-gradient( to right, transparent 0%, rgba(255, 255, 255, 0.8) 0.5%, rgba(255, 255, 255, 9) 30%, rgba(255, 255, 255, 9) 70%, rgba(255, 255, 255, 0.8) 99.5%, transparent 100%);
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 100%;
+    padding: 70px 8%;
+    min-width: 320px;
+}
+
+@media(max-width:740px) {
+    .formPage {
+        width: 85%;
+    }
+}
