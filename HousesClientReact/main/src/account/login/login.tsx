@@ -1,32 +1,25 @@
-import React from 'react';
+import React from 'react'
+import { useDispatch } from 'react-redux';
 
 import './login.css';
-import { InputComponent } from '../../common';
+import { InputComponent, LoginModel } from '../../common';
+import * as AccountActions from '../../store/actions/account.actions';
 
-export class LogIn extends React.Component {
-    constructor(props: any) {
-        super(props);
-        this.state = { value: '' };
+export default (props) => {
 
-        this.onChange = this.onChange.bind(this);
-        this.logIn = this.logIn.bind(this);
-    }
+    const dispatch = useDispatch()
 
-    logIn = () => {
-        console.log(this.state)
-    };
+    const onChange = (name: string, value: string) =>
+        model = { ...model, [name]: value };
 
-    onChange = (name: string, value: string) =>
-        this.setState({ ...this.state, [name]: value })
+    let model: LoginModel;
 
-    render = () => (
-        <div className="container" >
-            <div className="row" >
-                <span id="validationMessage" ></span>
-                <InputComponent title="Username" name="Username" onChange={this.onChange}></InputComponent>
-                <InputComponent title="Password" name="Password" type="password" onChange={this.onChange}></InputComponent>
-                <button className="dimondBtn" onClick={this.logIn}><span>Log In</span></button>
-            </div>
+    return <div className="container" >
+        <div className="row" >
+            <span id="validationMessage" ></span>
+            <InputComponent title="Username" name="Username" onChange={onChange}></InputComponent>
+            <InputComponent title="Password" name="Password" type="password" onChange={onChange}></InputComponent>
+            <button className="dimondBtn" onClick={() => dispatch(AccountActions.LogIn(model))}><span>Log In</span></button>
         </div>
-    )
+    </div>
 }

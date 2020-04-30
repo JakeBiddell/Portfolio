@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, Switch, Route, useRouteMatch } from 'react-router-dom';
-import {LogIn} from './login/login'
+import LogIn from './login/login'
 
 import './account.css'
 

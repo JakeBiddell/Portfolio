@@ -1,86 +1,85 @@
 import { eLogInResult, eRegisterResult, User } from '../../common';
 
 import { AccountActionTypes } from '../actiontypes';
-import { } from '../actions'
+import { AccountActions } from '../actions';
 
-interface AccountState {
-    data: User;
+export interface AccountState {
+    data?: User;
     logInResult: eLogInResult;
     registerResult: eRegisterResult;
     isLoggedIn: boolean;
     loading: boolean;
 }
 
-const AccountInitialState: AccountState = {
-    data: null,
+export const AccountInitialState: AccountState = {
     isLoggedIn: false,
     loading: false,
     logInResult: eLogInResult.Unset,
     registerResult: eRegisterResult.Unset,
 }
 
-export function UserReducer(
+export function AccountReducer(
     state = AccountInitialState,
-    action: UserActionParent
-): UserState {
+    action: AccountActions.AccountAction
+): AccountState {
     switch (action.type) {
-        case UserActionTypes.logIn:
+        case AccountActionTypes.logIn:
             return {
                 ...state,
                 isLoggedIn: false,
                 loading: true
             };
-        case UserActionTypes.logInSuccess:
+        case AccountActionTypes.logInSuccess:
             return {
                 ...state,
                 isLoggedIn: true,
                 loading: false,
                 logInResult: eLogInResult.Success
             };
-        case UserActionTypes.logInFailed:
+        case AccountActionTypes.logInFailed:
             return {
                 ...state,
                 isLoggedIn: false,
                 loading: false,
                 logInResult: action.payload,
             };
-        case UserActionTypes.register:
+        case AccountActionTypes.register:
             return {
                 ...state,
                 isLoggedIn: false,
                 loading: true
             };
-        case UserActionTypes.registerSuccess:
+        case AccountActionTypes.registerSuccess:
             return {
                 ...state,
                 isLoggedIn: false,
                 loading: true,
                 registerResult: eRegisterResult.Unset,
             };
-        case UserActionTypes.registerFailed:
+        case AccountActionTypes.registerFailed:
             return {
                 ...state,
                 isLoggedIn: false,
                 loading: false,
                 registerResult: action.payload,
             };
-        case UserActionTypes.updateUser:
-        case UserActionTypes.updateUserSuccess:
-        case UserActionTypes.updateUserFailed:
-        case UserActionTypes.getUser:
+        case AccountActionTypes.updateUser:
+        case AccountActionTypes.updateUserSuccess:
+        case AccountActionTypes.updateUserFailed:
+        case AccountActionTypes.getUser:
             return {
                 ...state,
                 isLoggedIn: false,
                 loading: true
             };
-        case UserActionTypes.getUserSuccess:
+        case AccountActionTypes.getUserSuccess:
             return {
                 ...state,
                 data: action.payload,
                 isLoggedIn: true,
                 loading: false
             };
-        case UserActionTypes.getUserFailed:
+        case AccountActionTypes.getUserFailed:
             return {
                 ...state,
                 isLoggedIn: true,
@@ -90,3 +89,9 @@ export function UserReducer(
             return state;
     }
 }
+
+export const GetUser = (state: AccountState) => state.data;
+export const GetUserLoggedIn = (state: AccountState) => state.isLoggedIn;
+export const GetUserLoading = (state: AccountState) => state.loading;
+export const GetLogInResult = (state: AccountState) => state.logInResult;
+export const GetRegisterResult = (state: AccountState) => state.registerResult;

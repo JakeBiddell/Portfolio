@@ -1,52 +1,62 @@
 import { User, eRegisterResult, eLogInResult, RegisterModel, LoginModel } from '../../common';
-import { AccountActionTypes } from '../actionTypes';
-import { Observable } from 'rxjs/internal/Observable';
+import { AccountActionTypes } from '../actiontypes';
 
-export class UserAction {
+export interface AccountAction {
     type: AccountActionTypes;
     payload?: any;
 }
 
-export class LogIn implements UserAction {
-    constructor(public payload: LoginModel) { }
-    readonly type = AccountActionTypes.logIn;
-}
-export class LogInSuccess implements UserAction {
-    readonly type = AccountActionTypes.logInSuccess;
-}
-export class LogInFailed implements UserAction {
-    readonly type = AccountActionTypes.logInFailed;
-    constructor(public payload: eLogInResult) { }
-}
-export class Register implements UserAction {
-    readonly type = AccountActionTypes.register;
-    constructor(public payload: RegisterModel) { }
-}
-export class RegisterSuccess implements UserAction {
-    readonly type = AccountActionTypes.registerSuccess;
-}
-export class RegisterFailed implements UserAction {
-    readonly type = AccountActionTypes.registerFailed;
-    constructor(public payload: eRegisterResult) { }
-}
-export class UpdateUser implements UserAction {
-    readonly type = AccountActionTypes.updateUser;
-    constructor(public user: User) { }
-}
-export class UpdateUserSuccess implements UserAction {
-    readonly type = AccountActionTypes.updateUserSuccess;
-}
-export class UpdateUserFailed implements UserAction {
-    readonly type = AccountActionTypes.updateUserFailed;
-    constructor(public payload: any) { }
-}
-export class GetUser implements UserAction {
-    readonly type = AccountActionTypes.getUser;
-}
-export class GetUserSuccess implements UserAction {
-    readonly type = AccountActionTypes.getUserSuccess;
-    constructor(public payload: User) { }
-}
-export class GetUserFailed implements UserAction {
-    readonly type = AccountActionTypes.getUserFailed;
-}
+export const LogIn = (payload: LoginModel): AccountAction => ({
+    payload,
+    type: AccountActionTypes.logIn
+});
+
+export const LogInSuccess = (): AccountAction => ({
+    type: AccountActionTypes.logInSuccess,
+});
+
+export const LogInFailed = (payload: eLogInResult): AccountAction => ({
+    type: AccountActionTypes.logInFailed,
+    payload
+});
+
+export const Register = (payload: RegisterModel): AccountAction => ({
+    type: AccountActionTypes.register,
+    payload
+});
+
+export const RegisterSuccess = (): AccountAction => ({
+    type: AccountActionTypes.registerSuccess,
+});
+
+export const RegisterFailed = (): AccountAction => ({
+    type: AccountActionTypes.registerFailed,
+    payload: eRegisterResult
+});
+
+export const UpdateUser = (payload: User): AccountAction => ({
+    type: AccountActionTypes.updateUser,
+    payload
+});
+
+export const UpdateUserSuccess = (): AccountAction => ({
+    type: AccountActionTypes.updateUserSuccess,
+});
+
+export const UpdateUserFailed = (payload: any): AccountAction => ({
+    type: AccountActionTypes.updateUserFailed,
+    payload
+});
+
+export const GetUser = (): AccountAction => ({
+    type: AccountActionTypes.getUser,
+});
+
+export const GetUserSuccess = (payload: User): AccountAction => ({
+    type: AccountActionTypes.getUserSuccess,
+    payload
+});
+
+export const GetUserFailed = (): AccountAction => ({
+    type: AccountActionTypes.getUserFailed,
+});

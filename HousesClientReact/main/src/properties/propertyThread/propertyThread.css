@@ -1,0 +1,112 @@
+.propertyCard {
+    background-color: white;
+    max-width: 1000px;
+    margin: 30px auto;
+    flex-direction: row;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    display: flex;
+    align-content: flex-start;
+}
+
+.propertyCardFooter {
+    flex: 0 1 auto;
+    height: 73px;
+    background-color: red;
+}
+
+#threadPage {
+    padding-top: 10px;
+}
+
+.cardContent {
+    width: 46.8%;
+    height: 259px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.cardImages {
+    flex: 0 1 auto;
+    display: flex;
+    width: 53.2%;
+}
+
+.cardTitle {
+    font-size: 22px;
+}
+
+.cardDescription {
+    margin-top: 8px;
+    font-size: 14px;
+    height: 170px;
+    overflow: hidden;
+}
+
+.cardFooter {
+    min-width: 100%;
+    height: 73px;
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.cardPrice {
+    width: 53.2%;
+    height: 100%;
+    background-color: rgb(17, 182, 102);
+    padding: 20px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.contentFooter {
+    width: 46.8%;
+    height: 100%;
+    border-top: solid 1.2px #cdcdcd;
+}
+
+@media (max-width: 1130px) {
+    .propertyCard {
+        margin-left: 5vw;
+        margin-right: 5vw;
+    }
+}
+
+@media (max-width: 970px) {
+    .cardImages {
+        width: 42%;
+    }
+    .cardContent {
+        width: 58%;
+    }
+    .cardPrice {
+        width: 42%;
+    }
+    .contentFooter {
+        width: 58%;
+    }
+}
+
+@media (max-width: 740px) {
+    .cardImages {
+        width: 100%;
+    }
+    .cardContent {
+        width: 100%;
+    }
+    .cardFooter {
+        display: block;
+        height: 146px;
+    }
+    .cardPrice {
+        height: 73px;
+        width: 100%;
+        float: none;
+    }
+    .contentFooter {
+        height: 73px;
+        width: 100%;
+        float: none;
+    }
+}
