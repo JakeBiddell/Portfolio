@@ -4,6 +4,7 @@ import Account from '../account/account';
 import { PropertyThread } from '../properties';
 import { useDispatch } from 'react-redux';
 import { PropertyThreadActions } from '../store';
+import TestPage from '../Testing/TestPage';
 
 export default () => {
     const dispatch = useDispatch();
@@ -16,6 +17,9 @@ export default () => {
         </Route>
         <Route path="dyuas">
             <div><span>home</span></div>
+        </Route>
+        <Route path="/test">
+            <TestPage></TestPage>
         </Route>
     </Switch>
 }

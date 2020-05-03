@@ -2,7 +2,6 @@ import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 
-
 import './fullscreenImageViewer.style.css';
 
 interface FullscreenImageViewerProps {
@@ -41,13 +40,13 @@ export default class FullscreenImageViewer extends React.Component<FullscreenIma
     private selectImage = (index: number) => this.setState({ selectedIndex: index });
 
     public open() {
-        this.setState({ isOpen: true });
+        this.setState({ isOpen: true, isVisible: false });
         setTimeout(() => this.setState({ isVisible: true }), 1);
     }
 
     public close = () => {
-        this.setState({ isOpen: false });
-        setTimeout(() => this.setState({ isVisible: false }), 500);
+        this.setState({ isVisible: false });
+        setTimeout(() => this.setState({ isOpen: false, }), 750);
     }
 
     render() {
@@ -66,12 +65,14 @@ export default class FullscreenImageViewer extends React.Component<FullscreenIma
                                     }
                                 }>
                             </div>
-                            {this.props.images.map((val, index) =>
-                                <img onClick={() => this.selectImage(index)} src={`https://housesstorage.blob.core.windows.net/housestoragecontainer/${this.props.propertyID}/${val}`} draggable="false" />
-                            )}
+                            {
+                                this.props.images.map((val, index) =>
+                                    <img onClick={() => this.selectImage(index)} src={`https://housesstorage.blob.core.windows.net/housestoragecontainer/${this.props.propertyID}/${val}`} draggable="false" />
+                                )
+                            }
                         </div>
                         <div>.</div>
-                    <span className="indexer">{this.state.selectedIndex + 1}/{this.props.images.length}</span>
+                        <span className="indexer">{this.state.selectedIndex + 1}/{this.props.images.length}</span>
                     </div>
                 </div>
                 <div className="exit" onClick={this.close}>

@@ -1,4 +1,5 @@
 .fullscreenContainer {
+    opacity: 0;
     background: rgb(43, 41, 83);
     background: radial-gradient( circle, rgba(31, 38, 51, 1) 0%, rgba(31, 38, 51, 0.9) 60%, rgba(31, 38, 51, 0.8) 100%);
     position: fixed;
@@ -7,8 +8,7 @@
     width: 100vw;
     height: 100vh;
     z-index: 200;
-    opacity: 0;
-    transition: opacity 0.5s;
+    transition: opacity 0.8s;
 }
 
 .fullscreenContainer.open {
@@ -75,7 +75,6 @@
 .indexer {
     position: absolute;
     color: #fff;
-    ;
     top: 4px;
     left: 20px;
 }
