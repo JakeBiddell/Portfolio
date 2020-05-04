@@ -15,13 +15,17 @@
     color: rgb(240, 240, 240);
     overflow: hidden;
     padding: 20px;
+    user-select: none;
+    max-height: 354px;
+    min-height: 354px;
 }
 
 .dateTimeTitle {
     width: 100%;
     background-color: rgb(60, 60, 60);
     position: relative;
-    z-index: 5;
+    padding: 5px 10px;
+    z-index: 20;
 }
 
 .dateTimeMonthChanger {
@@ -29,32 +33,48 @@
 }
 
 .dateTimeMonthChangeIcon {
-    margin-right: 20px;
+    margin-left: 20px;
     display: inline-flex;
 }
 
+.dateTimeHeader {
+    z-index: 5;
+}
+
+.dateTimeHeader,
+.dateTimeItemWrapper,
 .dateTimeCalander {
     width: 100%;
     display: inline-flex;
     flex-wrap: wrap;
     align-content: flex-start;
-    overflow: hidden;
     position: relative;
 }
 
-.dateTimeDay {
+.dateTimeCalander {
+    height: 240px;
+    overflow: hidden;
+}
+
+.dateTimeHeaderDay,
+.dateTimeItem {
     width: 40px;
     height: 40px;
     border: solid 1px rgb(60, 60, 60);
     position: relative;
-    z-index: 5;
 }
 
-.dateTimeDay.notThisMonth {
+.dateTimeItem.month {
+    width: 70px;
+    height: 60px;
+}
+
+.dateTimeItem.notThisMonth {
     color: rgb(137, 137, 137);
 }
 
-.dateTimeDay div {
+.dateTimeHeaderDay div,
+.dateTimeItem div {
     text-align: center;
     position: relative;
     top: 50%;
@@ -62,46 +82,129 @@
     transform: translate(-50%, -50%);
 }
 
-.dateTimeDay .dateTimeDayContent {
+.dateTimeItem .dateTimeDayContent {
     width: 35px;
     height: 35px;
     background-color: rgb(60, 60, 60);
 }
 
-.dateTimeDay:hover {
+.dateTimeItem.month .dateTimeDayContent {
+    width: 65px;
+    height: 55px;
+}
+
+.dateTimeItem:hover {
     background-color: rgb(210, 210, 210);
     cursor: default;
 }
 
 .dateTimeOrb {
     opacity: 0;
-    background: radial-gradient( circle, rgba(200, 200, 200, 0.8) 0%, rgba(0, 0, 0, 0) 70%);
+    background: radial-gradient( circle, rgba(200, 200, 200, 0.6) 0%, rgba(0, 0, 0, 0) 70%);
     width: 150px;
     height: 150px;
     position: absolute;
     transform: translate(-50%, -45%);
     transition: opacity 0.8s;
-    z-index: 1;
 }
 
 .dateTimeCalander:hover .dateTimeOrb {
     opacity: 1;
 }
 
-.dateTimeDay.today {
+.dateTimeItem.today {
     background-color: solid 3px rgb(60, 60, 60);
 }
 
-.dateTimeDay.today,
-.dateTimeDay.selectedDay {
+.dateTimeItem.today,
+.dateTimeItem.selectedDay {
     background-color: rgb(0, 120, 215);
 }
 
-.dateTimeDay.today .dateTimeDayContent {
+.dateTimeItem.today .dateTimeDayContent {
     border: solid 4px rgb(0, 120, 215);
     background-color: rgb(0, 120, 215);
 }
 
-.dateTimeDay.selectedDay.today .dateTimeDayContent {
+.dateTimeItem.selectedDay.today .dateTimeDayContent {
     border: solid 2px rgb(40, 40, 40);
+}
+
+.fade-appear {
+    opacity: 0;
+    transform: scale(0.6);
+}
+
+.fade-appear.fade-appear-active {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 300ms linear;
+}
+
+.slideDirection-up .slide-enter {
+    opacity: 0;
+    top: -165px;
+    position: absolute;
+}
+
+.slideDirection-up .slide-enter.slide-enter-active {
+    opacity: 1;
+    top: 0;
+    transition: all 300ms linear;
+}
+
+.slideDirection-up .slide-enter.slide-enter-done {
+    opacity: 1;
+    top: 0;
+}
+
+.slideDirection-up .slide-exit {
+    opacity: 1;
+    top: 0;
+    position: absolute;
+}
+
+.slideDirection-up .slide-exit.slide-exit-active {
+    opacity: 0;
+    top: 165px;
+    transition: all 300ms linear;
+}
+
+.slideDirection-up .slide-exit.slide-exit-done {
+    opacity: 0;
+    top: 165px;
+}
+
+.slideDirection-down .slide-enter {
+    opacity: 0;
+    top: 165px;
+    position: absolute;
+}
+
+.slideDirection-down .slide-enter.slide-enter-active {
+    opacity: 1;
+    top: 0;
+    transition: all 300ms linear;
+}
+
+.slideDirection-down .slide-enter.slide-enter-done {
+    opacity: 1;
+    top: 0;
+}
+
+.slideDirection-down .slide-exit {
+    opacity: 1;
+    top: 0;
+    position: absolute;
+}
+
+.slideDirection-down .slide-exit.slide-exit-active {
+    opacity: 0;
+    top: -165px;
+    transition: all 300ms linear;
+}
+
+.slideDirection-down .slide-exit.slide-exit-done {
+    opacity: 0;
+    top: -165px;
 }

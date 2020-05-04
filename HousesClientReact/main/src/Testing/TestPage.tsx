@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronUp, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import './TestPage.style.css';
 import { } from '../common';
-
+import { CSSTransition, TransitionGroup } from 'react-transition-group';
 export default () => {
 
 
@@ -44,10 +44,12 @@ interface DateTimeMenuProps {
 
 interface DateTimeMenuState {
     currentDate: Date;
-    mouseX: number;
-    mouseY: number;
+    mousePos: { x: number, y: number };
+    pickMonth: boolean;
+    pickYear: boolean;
     year: number;
     month: number;
+    slideDirection: string;
 }
 
 class DateTimeMenu extends React.Component<DateTimeMenuProps, DateTimeMenuState>{
@@ -57,20 +59,22 @@ class DateTimeMenu extends React.Component<DateTimeMenuProps, DateTimeMenuState>
         const currentDate = new Date();
         this.state = ({
             currentDate: currentDate,
-            mouseX: 0,
-            mouseY: 0,
+            mousePos: { x: 0, y: 0 },
+            pickMonth: false,
+            pickYear: false,
             year: currentDate.getFullYear(),
             month: currentDate.getMonth(),
+            slideDirection: "down",
         });
-        const test = this.createDateArray();
-        console.log(test)
         this.UpdateOrb = this.UpdateOrb.bind(this);
-        this.previousMonth = this.previousMonth.bind(this);
-        this.nextMonth = this.nextMonth.bind(this);
+        this.previous = this.previous.bind(this);
+        this.next = this.next.bind(this);
         this.GetFirstDayOfMonth = this.GetFirstDayOfMonth.bind(this);
+        this.selectMonth = this.selectMonth.bind(this);
     }
 
     private divElement;
+    private hasUpdate: boolean = false;
 
     private GetFirstDayOfMonth = (): Date => new Date(Date.parse(`${this.state.year}-${this.state.month + 1}-01`));
 
@@ -79,68 +83,161 @@ class DateTimeMenu extends React.Component<DateTimeMenuProps, DateTimeMenuState>
         return firstDay.addDays(-(firstDay.getDay() === 0 ? 7 : firstDay.getDay()) + 1);
     }
 
-    private createDateArray() {
-        const dates: Date[] = [];
-        const isInMonth = (date) => {
-            const month = date.getMonth();
-            return this.state.month === 0
-                ? month === 0 || month === 11
-                : this.state.month === 11
-                    ? month === 10 || month === 11
-                    : month <= this.state.month
-        }
-        for (let cDate = this.GetFirstDayOfCalanderMonth(); isInMonth(cDate) || cDate.getDay() != 1; cDate = cDate.addDays(1))
-            dates.push(cDate);
-        return dates;
-    }
-
     private UpdateOrb(e) {
-        var rect = this.divElement.getBoundingClientRect();
-        this.setState({ mouseX: e.clientY - rect.y + window.scrollY });
-        this.setState({ mouseY: e.clientX - rect.x + window.scrollX });
+        if (!this.hasUpdate && this.divElement) {
+            const rect = this.divElement.getBoundingClientRect()
+            if (rect) {
+                this.hasUpdate = true;
+                this.setState({
+                    mousePos: {
+                        x: e.clientY - rect.y + window.scrollY,
+                        y: e.clientX - rect.x + window.scrollX
+                    }
+                });
+                setTimeout(() => this.hasUpdate = false, 60);
+            }
+        }
     }
 
     private selectDate = (date: Date) => this.setState({ currentDate: date });
 
-    private previousMonth = () =>
-        this.state.month === 0
-            ? this.setState({ month: 11, year: this.state.year - 1 })
-            : this.setState({ month: this.state.month - 1 });
+    private previous() {
+        let state = {};
+        if (this.state.pickYear) {
+            state = { year: this.state.year - 10 }
+        } else if (this.state.pickMonth) {
+            state = { year: this.state.year - 1 }
+        } else {
+            this.state.month === 0
+                ? state = { month: 11, year: this.state.year - 1 }
+                : state = { month: this.state.month - 1 };
+        }
+        this.setState({
+            ...state,
+            slideDirection: "up",
+        });
+    }
 
-    private nextMonth = () =>
-        this.state.month === 11
-            ? this.setState({ month: 0, year: this.state.year + 1 })
-            : this.setState({ month: this.state.month + 1 });
+    private next() {
+        let state = {};
+        if (this.state.pickYear) {
+            state = { year: this.state.year + 10 }
+        } else if (this.state.pickMonth) {
+            state = { year: this.state.year + 1 }
+        } else {
+            this.state.month === 11
+                ? state = { month: 0, year: this.state.year + 1 }
+                : state = { month: this.state.month + 1 };
+        }
+        this.setState({
+            ...state,
+            slideDirection: "down",
+        });
+    }
 
-    render = () =>
-        <div className="dateTimeMenu">
-            <div>
-                <div className="dateTimeTitle">
-                    <span>{this.GetFirstDayOfMonth().getMonthName()} {this.state.year}</span>
-                    <div className="dateTimeMonthChanger">
-                        <div className="dateTimeMonthChangeIcon" onClick={this.nextMonth}><FontAwesomeIcon icon={faChevronUp}></FontAwesomeIcon></div>
-                        <div className="dateTimeMonthChangeIcon" onClick={this.previousMonth}> <FontAwesomeIcon icon={faChevronDown}></FontAwesomeIcon></div>
-                    </div>
-                </div>
+    private selectMonth = (month: number) => this.setState({
+        pickMonth: false,
+        month: month,
+    });
 
-            </div>
-            <div className="dateTimeCalander" onMouseMove={this.UpdateOrb} ref={(divElement) => { this.divElement = divElement }}>
-                <div className="dateTimeOrb" style={
-                    {
-                        top: `${this.state.mouseX}px`,
-                        left: `${this.state.mouseY}px`
-                    }}></div>
-                {
-                    this.createDateArray().map((day: Date) =>
-                        <div onClick={() => this.selectDate(day)} className={`dateTimeDay ${day.getMonth() != this.state.month && "notThisMonth"} ${day.toDateString() === this.state.currentDate.toDateString() && "selectedDay"} ${day.toDateString() === new Date().toDateString() && "today"}`}>
-                            <div className="dateTimeDayContent">
-                                <div className="dateTimeDayNumber">
-                                    {day.getDate()}
-                                </div>
+    private createYearArray() {
+        const startYear = Math.floor(this.state.year / 10) * 10;
+        const yearArray: number[] = []
+        for (let i = 0; i < 16; i++) {
+            yearArray.push(startYear + i)
+        }
+        return yearArray;
+    }
+
+
+    render = () => {
+        let menu: JSX.Element[] = [];
+        let title;
+        if (this.state.pickYear) {
+            const yearArray = this.createYearArray();
+            title = <a onClick={() => this.setState({ pickYear: true })}>{`${yearArray[0]} - ${yearArray[yearArray.length - 1]}`}</a>;
+            menu =
+                yearArray.map((year) =>
+                    <div className={`dateTimeItem month`} onClick={() => this.setState({ year: year, pickYear: false })}>
+                        <div className="dateTimeDayContent">
+                            <div className="dateTimeDayNumber">
+                                {year}
                             </div>
                         </div>
-                    )
-                }
+                    </div>
+                )
+        } else if (this.state.pickMonth) {
+            title = <a onClick={() => this.setState({ pickYear: true })}>{this.state.year}</a>;
+            menu = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((day: string, index: number) =>
+                <div className={`dateTimeItem month`} onClick={() => this.selectMonth(index)}>
+                    <div className="dateTimeDayContent">
+                        <div className="dateTimeDayNumber">
+                            {day}
+                        </div>
+                    </div>
+                </div>
+            )
+        } else {
+            title = <a onClick={() => this.setState({ pickMonth: true })}>{this.GetFirstDayOfMonth().getMonthName()} {this.state.year}</a>;
+            let firstDay = this.GetFirstDayOfCalanderMonth();
+            let days: Date[] = [];
+            for (let i = 0; i < 42; i++)
+                days.push(firstDay.addDays(i));
+            menu = days.map((day) =>
+                <div onClick={() => this.selectDate(new Date(day))} className={`dateTimeItem day ${day.getMonth() != this.state.month && "notThisMonth"} ${day.toDateString() === this.state.currentDate.toDateString() && "selectedDay"} ${day.toDateString() === new Date().toDateString() && "today"}`}>
+                    <div className="dateTimeDayContent">
+                        <div className="dateTimeDayNumber">
+                            {day.getDate()}
+                        </div>
+                    </div>
+                </div>)
+        }
+        let headers;
+        if (!this.state.pickMonth) {
+            headers = <div className="dateTimeHeader">{
+                ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((day) =>
+                    <div className="dateTimeHeaderDay">
+                        <div>{day}</div>
+                    </div>)
+            }</div>
+        }
+        return (
+            <div className="dateTimeMenu">
+                <div>
+                    <div className="dateTimeTitle">
+                        {title}
+                        <div className="dateTimeMonthChanger">
+                            <div className="dateTimeMonthChangeIcon" onClick={this.previous}><FontAwesomeIcon icon={faChevronUp}></FontAwesomeIcon></div>
+                            <div className="dateTimeMonthChangeIcon" onClick={this.next}> <FontAwesomeIcon icon={faChevronDown}></FontAwesomeIcon></div>
+                        </div>
+                    </div>
+                    {headers}
+                    <CSSTransition
+                        in={true}
+                        appear={true}
+                        timeout={300}
+                        classNames="fade">
+                        <div className={"dateTimeCalander slideDirection-" + this.state.slideDirection} onMouseMove={this.UpdateOrb} ref={(divElement) => { this.divElement = divElement }}>
+                            <div className="dateTimeOrb" style={
+                                {
+                                    top: `${this.state.mousePos.x}px`,
+                                    left: `${this.state.mousePos.y}px`
+                                }}></div>
+                            <TransitionGroup>
+                                <CSSTransition
+                                    key={`${this.state.year}-${this.state.month}`}
+                                    timeout={300}
+                                    classNames={"slide"}>
+                                    <div className="dateTimeItemWrapper">
+                                        {menu}
+                                    </div>
+                                </CSSTransition>
+                            </TransitionGroup>
+                        </div>
+                    </CSSTransition>
+                </div>
             </div>
-        </div>
+        )
+    }
 }
+
