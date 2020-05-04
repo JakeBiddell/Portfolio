@@ -158,9 +158,9 @@ class DateTimeMenu extends React.Component<DateTimeMenuProps, DateTimeMenuState>
             title = <a onClick={() => this.setState({ pickYear: true })}>{`${yearArray[0]} - ${yearArray[yearArray.length - 1]}`}</a>;
             menu =
                 yearArray.map((year) =>
-                    <div className={`dateTimeItem month`} onClick={() => this.setState({ year: year, pickYear: false })}>
-                        <div className="dateTimeDayContent">
-                            <div className="dateTimeDayNumber">
+                    <div className={`dateItem month`} onClick={() => this.setState({ year: year, pickYear: false })}>
+                        <div className="dateDayContent">
+                            <div className="dateDayNumber">
                                 {year}
                             </div>
                         </div>
@@ -169,9 +169,9 @@ class DateTimeMenu extends React.Component<DateTimeMenuProps, DateTimeMenuState>
         } else if (this.state.pickMonth) {
             title = <a onClick={() => this.setState({ pickYear: true })}>{this.state.year}</a>;
             menu = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((day: string, index: number) =>
-                <div className={`dateTimeItem month`} onClick={() => this.selectMonth(index)}>
-                    <div className="dateTimeDayContent">
-                        <div className="dateTimeDayNumber">
+                <div className={`dateItem month`} onClick={() => this.selectMonth(index)}>
+                    <div className="dateDayContent">
+                        <div className="dateDayNumber">
                             {day}
                         </div>
                     </div>
@@ -184,9 +184,9 @@ class DateTimeMenu extends React.Component<DateTimeMenuProps, DateTimeMenuState>
             for (let i = 0; i < 42; i++)
                 days.push(firstDay.addDays(i));
             menu = days.map((day) =>
-                <div onClick={() => this.selectDate(new Date(day))} className={`dateTimeItem day ${day.getMonth() != this.state.month && "notThisMonth"} ${day.toDateString() === this.state.currentDate.toDateString() && "selectedDay"} ${day.toDateString() === new Date().toDateString() && "today"}`}>
-                    <div className="dateTimeDayContent">
-                        <div className="dateTimeDayNumber">
+                <div onClick={() => this.selectDate(new Date(day))} className={`dateItem day ${day.getMonth() != this.state.month && "notThisMonth"} ${day.toDateString() === this.state.currentDate.toDateString() && "selectedDay"} ${day.toDateString() === new Date().toDateString() && "today"}`}>
+                    <div className="dateDayContent">
+                        <div className="dateDayNumber">
                             {day.getDate()}
                         </div>
                     </div>
@@ -194,49 +194,59 @@ class DateTimeMenu extends React.Component<DateTimeMenuProps, DateTimeMenuState>
         }
         let headers;
         if (!this.state.pickMonth) {
-            headers = <div className="dateTimeHeader">{
+            headers = <div className="dateHeader">{
                 ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((day) =>
-                    <div className="dateTimeHeaderDay">
+                    <div className="dateHeaderDay">
                         <div>{day}</div>
                     </div>)
             }</div>
         }
         return (
-            <div className="dateTimeMenu">
-                <div>
-                    <div className="dateTimeTitle">
-                        {title}
-                        <div className="dateTimeMonthChanger">
-                            <div className="dateTimeMonthChangeIcon" onClick={this.previous}><FontAwesomeIcon icon={faChevronUp}></FontAwesomeIcon></div>
-                            <div className="dateTimeMonthChangeIcon" onClick={this.next}> <FontAwesomeIcon icon={faChevronDown}></FontAwesomeIcon></div>
+            <CSSTransition
+                in={true}
+                appear={true}
+                timeout={300}
+                classNames="maxify">
+                <div className="dateMenu"
+                style={{maxHeight: this.state.pickMonth ? "254px" : "354px"}}>
+                    <div>
+                        <div className="dateTitle">
+                            {title}
+                            <div className="dateMonthChanger">
+                                <div className="dateMonthChangeIcon" onClick={this.previous}><FontAwesomeIcon icon={faChevronUp}></FontAwesomeIcon></div>
+                                <div className="dateMonthChangeIcon" onClick={this.next}> <FontAwesomeIcon icon={faChevronDown}></FontAwesomeIcon></div>
+                            </div>
                         </div>
-                    </div>
-                    {headers}
-                    <CSSTransition
-                        in={true}
-                        appear={true}
-                        timeout={300}
-                        classNames="fade">
-                        <div className={"dateTimeCalander slideDirection-" + this.state.slideDirection} onMouseMove={this.UpdateOrb} ref={(divElement) => { this.divElement = divElement }}>
-                            <div className="dateTimeOrb" style={
-                                {
+                        {headers}
+                        <CSSTransition
+                            in={true}
+                            appear={true}
+                            exit={true}
+                            timeout={350}
+                            classNames="fade">
+                            <div className={"dateCalander slideDirection-" + this.state.slideDirection}
+                                onMouseMove={this.UpdateOrb}
+                                ref={(divElement) => { this.divElement = divElement }}
+                                style={{ height: this.state.pickMonth ? "180px" : "240px" }}>
+                                <div className="dateOrb" style={{
                                     top: `${this.state.mousePos.x}px`,
                                     left: `${this.state.mousePos.y}px`
                                 }}></div>
-                            <TransitionGroup>
-                                <CSSTransition
-                                    key={`${this.state.year}-${this.state.month}`}
-                                    timeout={300}
-                                    classNames={"slide"}>
-                                    <div className="dateTimeItemWrapper">
-                                        {menu}
-                                    </div>
-                                </CSSTransition>
-                            </TransitionGroup>
-                        </div>
-                    </CSSTransition>
-                </div>
-            </div>
+                                <TransitionGroup>
+                                    <CSSTransition
+                                        key={`${this.state.year}-${this.state.month}`}
+                                        timeout={300}
+                                        classNames={"slide"}>
+                                        <div className="dateItemWrapper">
+                                            {menu}
+                                        </div>
+                                    </CSSTransition>
+                                </TransitionGroup>
+                            </div>
+                        </CSSTransition>
+                    </div>
+                </div >
+            </CSSTransition>
         )
     }
 }
