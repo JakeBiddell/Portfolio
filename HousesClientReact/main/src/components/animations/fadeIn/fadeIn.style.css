@@ -1,0 +1,10 @@
+.fade-appear {
+    opacity: 0;
+    transform: scale(0.6);
+}
+
+.fade-appear.fade-appear-active {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 250ms linear 100ms;
+}

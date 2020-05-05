@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronUp, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 
 import { } from '../../common';
-import { OrbBackground } from '../animations';
+import { OrbBackground, Maxify, FadeIn } from '../animations';
 
 interface DateMenuProps {
 
@@ -103,9 +103,9 @@ export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
             title = <a onClick={() => this.setState({ pickYear: true })}>{`${yearArray[0]} - ${yearArray[yearArray.length - 1]}`}</a>;
             menu =
                 yearArray.map((year) =>
-                    <div className={`dateItem month`} onClick={() => this.setState({ year: year, pickYear: false })}>
-                        <div className="dateDayContent">
-                            <div className="dateDayNumber">
+                    <div className={`item year`} onClick={() => this.setState({ year: year, pickYear: false })}>
+                        <div className="content">
+                            <div className="value">
                                 {year}
                             </div>
                         </div>
@@ -114,9 +114,9 @@ export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
         } else if (this.state.pickMonth) {
             title = <a onClick={() => this.setState({ pickYear: true })}>{this.state.year}</a>;
             menu = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((day: string, index: number) =>
-                <div className={`dateItem month`} onClick={() => this.selectMonth(index)}>
-                    <div className="dateDayContent">
-                        <div className="dateDayNumber">
+                <div className={`item month`} onClick={() => this.selectMonth(index)}>
+                    <div className="content">
+                        <div className="value">
                             {day}
                         </div>
                     </div>
@@ -129,9 +129,9 @@ export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
             for (let i = 0; i < 42; i++)
                 days.push(firstDay.addDays(i));
             menu = days.map((day) =>
-                <div onClick={() => this.selectDate(new Date(day))} className={`dateItem day ${day.getMonth() != this.state.month && "notThisMonth"} ${day.toDateString() === this.state.currentDate.toDateString() && "selectedDay"} ${day.toDateString() === new Date().toDateString() && "today"}`}>
-                    <div className="dateDayContent">
-                        <div className="dateDayNumber">
+                <div onClick={() => this.selectDate(new Date(day))} className={`item day ${day.getMonth() != this.state.month && "notThisMonth"} ${day.toDateString() === this.state.currentDate.toDateString() && "selectedDay"} ${day.toDateString() === new Date().toDateString() && "today"}`}>
+                    <div className="content">
+                        <div className="value">
                             {day.getDate()}
                         </div>
                     </div>
@@ -139,53 +139,36 @@ export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
         }
         let headers;
         if (!this.state.pickMonth) {
-            headers = <div className="dateHeader">{
+            headers = <div className="itemWrap">{
                 ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((day) =>
-                    <div className="dateHeaderDay">
+                    <div className="item header">
                         <div>{day}</div>
                     </div>)
             }</div>
         }
         return (
-            <CSSTransition
-                in={true}
-                appear={true}
-                timeout={300}
-                classNames="maxify">
-                <div className="dateMenu"
-                style={{maxHeight: this.state.pickMonth ? "254px" : "354px"}}>
-                    <div>
-                        <div className="dateTitle">
-                            {title}
-                            <div className="dateMonthChanger">
-                                <div className="dateMonthChangeIcon" onClick={this.previous}><FontAwesomeIcon icon={faChevronUp}></FontAwesomeIcon></div>
-                                <div className="dateMonthChangeIcon" onClick={this.next}> <FontAwesomeIcon icon={faChevronDown}></FontAwesomeIcon></div>
-                            </div>
-                        </div>
-                        {headers}
-                        <CSSTransition
-                            in={true}
-                            appear={true}
-                            exit={true}
-                            timeout={350}
-                            classNames="fade">
-                            <OrbBackground className={"dateCalander slideDirection-" + this.state.slideDirection}
-                                style={{ height: this.state.pickMonth ? "180px" : "240px" }}>
-                                <TransitionGroup>
-                                    <CSSTransition
-                                        key={`${this.state.year}-${this.state.month}`}
-                                        timeout={300}
-                                        classNames={"slide"}>
-                                        <div className="dateItemWrapper">
-                                            {menu}
-                                        </div>
-                                    </CSSTransition>
-                                </TransitionGroup>
-                            </OrbBackground>
-                        </CSSTransition>
-                    </div>
-                </div >
-            </CSSTransition>
+            <Maxify>
+                <div className={"dateMenu " + (this.state.pickMonth ? "month" : "day")}>
+                    {title}
+                    <FontAwesomeIcon className="monthChanger" onClick={this.previous} icon={faChevronUp}></FontAwesomeIcon>
+                    <FontAwesomeIcon className="monthChanger" onClick={this.next} icon={faChevronDown}></FontAwesomeIcon>
+                    {headers}
+                    <FadeIn>
+                        <OrbBackground className={"calander slideDirection-" + this.state.slideDirection}>
+                            <TransitionGroup>
+                                <CSSTransition
+                                    key={`${this.state.year}-${this.state.month}`}
+                                    timeout={300}
+                                    classNames={"slide"}>
+                                    <div className="itemWrap">
+                                        {menu}
+                                    </div>
+                                </CSSTransition>
+                            </TransitionGroup>
+                        </OrbBackground>
+                    </FadeIn>
+                </div>
+            </Maxify>
         )
     }
 }

@@ -4,7 +4,7 @@ import './orbBackground.style.css';
 
 interface OrbBackgroundProps {
     className: string;
-    style: CSSProperties
+    style?: CSSProperties
 }
 
 interface OrbBackgroundState {

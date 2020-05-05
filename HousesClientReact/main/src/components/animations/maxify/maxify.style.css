@@ -1,0 +1,22 @@
+.maxify-appear {
+    transform: scale(0.1);
+    transform-origin: top left;
+}
+
+.maxify-appear.maxify-appear-active {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 150ms linear;
+}
+
+.maxify-exit {
+    transform: scale(0.1);
+    transform-origin: top left;
+    opacity: 1;
+}
+
+.maxify-exit.maxify-exit-active {
+    opacity: 0;
+    transform: scale(0.11);
+    transition: all 150ms linear;
+}
