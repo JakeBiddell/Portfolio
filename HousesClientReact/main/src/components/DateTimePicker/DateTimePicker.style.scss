@@ -1,7 +1,7 @@
 $selectedBlue: rgb(0, 120, 215);
 $grey: rgb(60, 60, 60);
 $lineHeight: 24px;
-$width: 320px;
+$width: 320px; // width - (padding * 2) must be divisible by 7 & 4
 $padding: 20px;
 $borderWidth: 1px;
 $smallBoxSize: ($width - ($padding * 2)) /7;
@@ -19,7 +19,6 @@ $bigBoxContent: $bigBoxSize - ($borderWidth * 6);
     .monthChanger {
         float: right;
         margin-left: 20px;
-        display: inline-flex;
     }
     .itemWrap {
         display: inline-flex;
@@ -70,7 +69,7 @@ $bigBoxContent: $bigBoxSize - ($borderWidth * 6);
             background-color: $selectedBlue;
         }
         &.selectedDay.today .content {
-            border: solid 2px darken($grey, 10%);
+            border: solid ($borderWidth *2) darken($grey, 10%);
         }
     }
     &.day {
@@ -80,6 +79,12 @@ $bigBoxContent: $bigBoxSize - ($borderWidth * 6);
         }
     }
     &.month {
+        max-height: ((($bigBoxSize / 7) * 6) * 3) + ($padding * 2) + $lineHeight;
+        & .calander {
+            height: (($bigBoxSize / 7) * 6) * 3;
+        }
+    }
+    &.year {
         max-height: ((($bigBoxSize / 7) * 6) * 4) + ($padding * 2) + $lineHeight;
         & .calander {
             height: (($bigBoxSize / 7) * 6) * 4;

@@ -83,6 +83,7 @@ export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
     private selectMonth = (month: number) => this.setState({
         pickMonth: false,
         month: month,
+        slideDirection:"na"
     });
 
     private createYearArray() {
@@ -103,7 +104,7 @@ export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
             title = <a onClick={() => this.setState({ pickYear: true })}>{`${yearArray[0]} - ${yearArray[yearArray.length - 1]}`}</a>;
             menu =
                 yearArray.map((year) =>
-                    <div className={`item year`} onClick={() => this.setState({ year: year, pickYear: false })}>
+                    <div className={`item year`} onClick={() => this.setState({ year: year, pickYear: false, slideDirection:"na" })}>
                         <div className="content">
                             <div className="value">
                                 {year}
@@ -148,7 +149,7 @@ export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
         }
         return (
             <Maxify>
-                <div className={"dateMenu " + (this.state.pickMonth ? "month" : "day")}>
+                <div className={"dateMenu " + (this.state.pickMonth ? this.state.pickYear ? "year": "month" : "day")}>
                     {title}
                     <FontAwesomeIcon className="monthChanger" onClick={this.previous} icon={faChevronUp}></FontAwesomeIcon>
                     <FontAwesomeIcon className="monthChanger" onClick={this.next} icon={faChevronDown}></FontAwesomeIcon>

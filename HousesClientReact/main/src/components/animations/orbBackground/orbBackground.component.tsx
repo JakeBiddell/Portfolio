@@ -1,6 +1,6 @@
 import React, { CSSProperties } from 'react';
 
-import './orbBackground.style.css';
+import './orbBackground.style.scss';
 
 interface OrbBackgroundProps {
     className: string;
@@ -30,8 +30,8 @@ export class OrbBackground extends React.Component<OrbBackgroundProps, OrbBackgr
             if (rect) {
                 this.hasUpdate = true;
                 this.setState({
-                    x: e.clientY - rect.y + window.scrollY,
-                    y: e.clientX - rect.x + window.scrollX
+                    x: e.clientY - rect.y,
+                    y: e.clientX - rect.x
                 });
                 setTimeout(() => this.hasUpdate = false, 60);
             }
