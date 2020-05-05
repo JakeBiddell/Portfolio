@@ -1,0 +1,13 @@
+.floatingOrb {
+    opacity: 0;
+    background: radial-gradient( circle, rgba(200, 200, 200, 0.6) 0%, rgba(0, 0, 0, 0) 70%);
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    transform: translate(-50%, -45%);
+    transition: opacity 0.8s;
+}
+
+.orbWrapper:hover .floatingOrb {
+    opacity: 1;
+}
