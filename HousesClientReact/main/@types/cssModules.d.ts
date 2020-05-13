@@ -1,0 +1,8 @@
+declare global {
+    module '*.scss' {
+        const content: { [className: string]: string };
+        export default content;
+    }
+}
+
+export{}

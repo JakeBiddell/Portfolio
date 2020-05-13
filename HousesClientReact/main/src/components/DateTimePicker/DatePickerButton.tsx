@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DateMenu } from './DateMenu';
+import DateMenu from './dateMenu/dateMenu';
 
 interface DatePickerButtonProps {
 
@@ -24,5 +24,4 @@ export class DatePickerButton extends React.Component<DatePickerButtonProps, Dat
             <button onClick={() => this.setState({ isMenuOpen: !this.state.isMenuOpen })}>{this.DateTime.toDateString()}</button>
             {this.state.isMenuOpen && <DateMenu></DateMenu>}
         </div>
-
 }

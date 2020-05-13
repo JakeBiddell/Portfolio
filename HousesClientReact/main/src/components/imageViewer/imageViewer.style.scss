@@ -3,6 +3,11 @@
     width: calc(67.5% - 2px);
     position: relative;
     float: left;
+    &:hover {
+        .fullScreen {
+            opacity: 1;
+        }
+    }
 }
 
 .mainImage {
@@ -23,10 +28,6 @@
     cursor: pointer;
 }
 
-.mainImageContainer:hover .fullScreen {
-    opacity: 1;
-}
-
 .nextImages {
     width: 32.5%;
     display: flex;
@@ -34,15 +35,13 @@
     flex-wrap: nowrap;
     overflow: hidden;
     float: right;
-}
-
-.nextImages img {
-    height: 85px;
-    object-fit: cover;
-}
-
-.nextImages img:not(:last-child) {
-    margin-bottom: 2px;
+    img {
+        height: 85px;
+        object-fit: cover;
+        &:not(:last-child) {
+            margin-bottom: 2px;
+        }
+    }
 }
 
 .imageContainer {
@@ -62,31 +61,27 @@
     transition: opacity 0.2s ease-in-out;
     cursor: pointer;
     bottom: 0;
+    &:hover {
+        opacity: 1;
+    }
+    .faIcon {
+        color: white;
+    }
 }
 
 .previousImage {
-    background-image: linear-gradient(to left, transparent, rgb(0, 48, 84, 0.8));
+    background-image: linear-gradient(to left, transparent, rgba(0, 48, 84, 0.8));
+    .faIcon {
+        margin-left: 20px;
+    }
 }
 
 .nextImage {
-    background-image: linear-gradient(to right, transparent, rgb(0, 48, 84, 0.8));
+    background-image: linear-gradient( to right, transparent, rgba(0, 48, 84, 0.8));
     right: 0;
-}
-
-.changeImage:hover {
-    opacity: 1;
-}
-
-.changeImage fa-icon {
-    color: white;
-}
-
-.nextImage fa-icon {
-    margin-left: 20px;
-}
-
-.previousImage fa-icon {
-    margin-right: 20px;
+    .faIcon {
+        margin-right: 20px;
+    }
 }
 
 @media (max-width: 970px) {
@@ -97,11 +92,11 @@
         position: relative;
         height: 85px;
         float: none;
-    }
-    .nextImages img {
-        width: calc(50% - 1px);
-        margin-right: 2px;
-        margin-bottom: 0;
+        img {
+            width: calc(50% - 1px);
+            margin-right: 2px;
+            margin-bottom: 0;
+        }
     }
     .mainImageContainer {
         height: calc(100% - 87px);

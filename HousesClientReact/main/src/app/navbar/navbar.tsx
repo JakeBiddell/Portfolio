@@ -1,12 +1,9 @@
-import './navbar.css';
 import React from 'react';
-import { useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { PropertyThreadActions } from '../../store';
+
+import './navbar.css';
 
 export default () => {
-
-    const dispatch = useDispatch();
     return <nav className="navbar navbar-expand-lg navbar-light">
         <a className="navbar-brand">Navbar</a>
         <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">

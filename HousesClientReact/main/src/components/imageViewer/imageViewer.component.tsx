@@ -2,9 +2,9 @@ import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight, faChevronLeft, faExpandArrowsAlt } from '@fortawesome/free-solid-svg-icons';
 
-import FullscreenImageViewer from '../fullscreenImageViewer/fullscreenImageViewer.component';
+import {FullscreenImageViewer} from 'components';
 
-import './imageViewer.style.css';
+import css from './imageViewer.style.scss';
 
 interface ImageViewerState {
     nextImageIndexs: number[];
@@ -28,15 +28,12 @@ export default class ImageViewer extends React.Component<ImageViewerProps, Image
     }
     //let viewer = null;
     private selectImage(index: number) {
-        console.log(index);
         let array: number[] = [];
         let currentIndex: number = index;
         for (let i = 0; i < 3; i++) {
             currentIndex = this.nextImage(currentIndex);
             array.push(currentIndex);
         }
-        console.log(array);
-        console.log(currentIndex);
         this.setState({
             currentImageIndex: index,
             nextImageIndexs: array
@@ -51,23 +48,24 @@ export default class ImageViewer extends React.Component<ImageViewerProps, Image
     private openFullScreen = () => this.fullScreenComponent.current.open();
 
     render() {
-        return <div className="imageContainer" >
-            <div className="mainImageContainer">
-                <img alt="" className="mainImage" src={`https://housesstorage.blob.core.windows.net/housestoragecontainer/${this.props.propertyID}/${this.props.images[this.state.currentImageIndex]}`} />
-                <div className="fullScreen">
+        const baseurl = 'https://housesstorage.blob.core.windows.net/housestoragecontainer/' + this.props.propertyID + "/";
+        return <div className={css.imageContainer} >
+            <div className={css.mainImageContainer}>
+                <img alt="" className={css.mainImage} src={baseurl + this.props.images[this.state.currentImageIndex]} />
+                <div className={css.fullScreen}>
                     <FontAwesomeIcon icon={faExpandArrowsAlt} onClick={this.openFullScreen}></FontAwesomeIcon >
                 </div>
             </div >
-            <div className="nextImages">
+            <div className={css.nextImages}>
                 {this.state.nextImageIndexs.map(index =>
-                    <img alt="" src={`https://housesstorage.blob.core.windows.net/housestoragecontainer/${this.props.propertyID}/${this.props.images[index]}`} onClick={() => this.selectImage(index)} draggable="false" />
+                    <img alt="" src={baseurl + this.props.images[index]} onClick={() => this.selectImage(index)} draggable={false} />
                 )}
             </div>
-            <div className="changeImage nextImage" onClick={this.goToNextImage}>
+            <div className={`${css.changeImage} ${css.nextImage}`} onClick={this.goToNextImage}>
                 <FontAwesomeIcon icon={faChevronRight}></FontAwesomeIcon>
             </div>
-            <div className="changeImage previousImage" onClick={this.goToPreviousImage} >
-                <FontAwesomeIcon icon={faChevronLeft} className="fa" ></FontAwesomeIcon>
+            <div className={`${css.changeImage} ${css.previousImage}`} onClick={this.goToPreviousImage} >
+                <FontAwesomeIcon icon={faChevronLeft} className={css.faIcon + "fa"}></FontAwesomeIcon>
             </div >
             <div>
                 <FullscreenImageViewer

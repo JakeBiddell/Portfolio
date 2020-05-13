@@ -1,8 +1,13 @@
 import React, { CSSProperties } from 'react';
+import styleable from 'react-styleable';
 
-import './orbBackground.style.scss';
+import css from './orbBackground.style.scss';
 
 interface OrbBackgroundProps {
+    css?: {
+        orbWrapper: string;
+        floatingOrb: string;
+    }
     className: string;
     style?: CSSProperties
 }
@@ -12,7 +17,7 @@ interface OrbBackgroundState {
     y: number
 }
 
-export class OrbBackground extends React.Component<OrbBackgroundProps, OrbBackgroundState> {
+class OrbBackground extends React.Component<OrbBackgroundProps, OrbBackgroundState> {
     constructor(props) {
         super(props);
         this.state = { x: 0, y: 0 };
@@ -24,7 +29,6 @@ export class OrbBackground extends React.Component<OrbBackgroundProps, OrbBackgr
     private hasUpdate: boolean = false;
 
     private UpdateOrb(e) {
-        console.log("foo");
         if (!this.hasUpdate && this.divElement) {
             const rect = this.divElement.getBoundingClientRect()
             if (rect) {
@@ -41,12 +45,12 @@ export class OrbBackground extends React.Component<OrbBackgroundProps, OrbBackgr
     render() {
         return (
             <div
-                className={this.props.className + " orbWrapper"}
+                className={`${this.props.className} ${this.props.css?.orbWrapper}`}
                 onMouseMove={this.UpdateOrb}
                 ref={(divElement) => { this.divElement = divElement }}
                 style={this.props.style}
             >
-                <div className="floatingOrb" style={{
+                <div className={this.props.css?.floatingOrb} style={{
                     top: `${this.state.x}px`,
                     left: `${this.state.y}px`
                 }}></div>
@@ -55,3 +59,5 @@ export class OrbBackground extends React.Component<OrbBackgroundProps, OrbBackgr
         )
     }
 }
+
+export default styleable(css)(OrbBackground)

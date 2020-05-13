@@ -1,0 +1,164 @@
+$selectedBlue: rgb(0, 120, 215);
+$grey: rgb(60, 60, 60);
+$lineHeight: 24px;
+$width: 320px; // width - (padding * 2) must be divisible by 7 & 4
+$padding: 20px;
+$borderWidth: 1px;
+$smallBoxSize: ($width - ($padding * 2)) /7;
+$smallBoxContent: $smallBoxSize - ($borderWidth * 6);
+$bigBoxSize: ($width - ($padding * 2)) /4;
+$bigBoxContent: $bigBoxSize - ($borderWidth * 6);
+.menu {
+    width: $width;
+    background-color: $grey;
+    position: absolute;
+    color: rgb(240, 240, 240);
+    padding: $padding;
+    line-height: $lineHeight;
+    user-select: none;
+    .monthChanger {
+        float: right;
+        margin-left: 20px;
+    }
+    & .itemWrap {
+        display: inline-flex;
+        flex-wrap: wrap;
+    }
+    .item {
+        width: $smallBoxSize;
+        height: $smallBoxSize;
+        border: solid $borderWidth $grey;
+        position: relative;
+        div {
+            text-align: center;
+            position: relative;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .content {
+            width: $smallBoxContent;
+            height: $smallBoxContent;
+            background-color: $grey;
+        }
+        &:not(.header):hover {
+            background-color: rgb(210, 210, 210);
+            cursor: default;
+        }
+        &.year,
+        &.month {
+            width: $bigBoxSize;
+            height: ($bigBoxSize / 7) * 6;
+            .content {
+                width: $bigBoxContent;
+                height: ($bigBoxContent / 7) * 6;
+            }
+        }
+        &.notThisMonth {
+            color: rgb(137, 137, 137);
+        }
+        &.today {
+            background-color: solid 3px $grey;
+            .content {
+                border: solid 4px $selectedBlue;
+                background-color: $selectedBlue;
+            }
+        }
+        &.today,
+        &.selectedDay {
+            background-color: $selectedBlue;
+        }
+        &.selectedDay.today .content {
+            border: solid ($borderWidth * 2) darken($grey, 10%);
+        }
+    }
+    &.day {
+        max-height: ($smallBoxSize * 7) + ($padding * 2) + $lineHeight;
+        & .calander {
+            height: $smallBoxSize * 6;
+        }
+    }
+    &.month {
+        max-height: ((($bigBoxSize / 7) * 6) * 3) + ($padding * 2) + $lineHeight;
+        & .calander {
+            height: (($bigBoxSize / 7) * 6) * 3;
+        }
+    }
+    &.year {
+        max-height: ((($bigBoxSize / 7) * 6) * 4) + ($padding * 2) + $lineHeight;
+        & .calander {
+            height: (($bigBoxSize / 7) * 6) * 4;
+        }
+    }
+}
+
+$speed: 300ms;
+$size: $smallBoxSize * 4;
+.slideDirection {
+    &Up .slideEnter {
+        &.day {
+            top: -$smallBoxSize * 4;
+        }
+        &.month {
+            top: -(($bigBoxSize / 7) * 6) * 3;
+        }
+        &.year {
+            top: -(($bigBoxSize / 7) * 6) * 4;
+        }
+    }
+    &Down .slideEnter {
+        &.day {
+            top: $smallBoxSize * 4;
+        }
+        &.month {
+            top: (($bigBoxSize / 7) * 6) * 3;
+        }
+        &.year {
+            top: (($bigBoxSize / 7) * 6) * 4;
+        }
+    }
+}
+
+.slide {
+    position: absolute;
+    transition: all $speed linear;
+    &Enter {
+        opacity: 0;
+        &Active {
+            opacity: 1;
+            top: 0 !important;
+        }
+    }
+    &Exit {
+        opacity: 1;
+        top: 0;
+        &Active {
+            opacity: 0;
+        }
+    }
+}
+
+.slideDirection {
+    &Up .slideExitActive {
+        &.day {
+            top: $smallBoxSize * 4;
+        }
+        &.month {
+            top: (($bigBoxSize / 7) * 6) * 3;
+        }
+        &.year {
+            top: (($bigBoxSize / 7) * 6) * 4;
+        }
+    }
+    &Down .slideExitActive {
+        &.day {
+            top: -$smallBoxSize * 4;
+        }
+        &.month {
+            top: -(($bigBoxSize / 7) * 6) * 3;
+        }
+        &.year {
+            top: -(($bigBoxSize / 7) * 6) * 4;
+        }
+    }
+}

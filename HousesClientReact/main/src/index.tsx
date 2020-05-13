@@ -2,9 +2,9 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './app/App';
 import * as serviceWorker from './serviceWorker';
-import 'bootstrap/dist/css/bootstrap.min.css';
 import { Provider } from 'react-redux'
 import { ApplicationStore } from './store';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 const store = ApplicationStore();
 ReactDOM.render(
@@ -13,7 +13,7 @@ ReactDOM.render(
       <App />
     </Provider>
   </React.StrictMode>,
-  document.getElementById('root')
+  document.getElementsByTagName("BODY")[0]
 );
 
 // If you want your app to work offline and load faster, you can change

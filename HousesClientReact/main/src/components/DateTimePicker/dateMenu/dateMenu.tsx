@@ -3,11 +3,33 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronUp, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 
-import { } from '../../common';
-import { OrbBackground, Maxify, FadeIn } from '../animations';
+import css from './dateMenu.style.scss';
+import { OrbBackground, Maxify, FadeIn } from '../../animations';
 
 interface DateMenuProps {
-
+    // css: {
+    //     menu: string;
+    //     header: string;
+    //     monthChanger: string;
+    //     itemWrap: string;
+    //     slideDirectionUp: string;
+    //     slideDirectionDown: string;
+    //     calander: string;
+    //     day: string;
+    //     month: string;
+    //     year: string;
+    //     slide: string;
+    //     slideEnter: string;
+    //     slideEnterActive: string;
+    //     slideExit: string;
+    //     slideExitActive: string;
+    //     item: string;
+    //     content: string;
+    //     value: string;
+    //     notThisMonth: string;
+    //     selectedDay: string;
+    //     today: string;
+    // };
 }
 
 interface DateTimeState {
@@ -19,7 +41,8 @@ interface DateTimeState {
     slideDirection: string;
 }
 
-export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
+
+export default class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
 
     constructor(props) {
         super(props);
@@ -59,7 +82,7 @@ export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
         }
         this.setState({
             ...state,
-            slideDirection: "up",
+            slideDirection: css.slideDirectionUp,
         });
     }
 
@@ -76,14 +99,14 @@ export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
         }
         this.setState({
             ...state,
-            slideDirection: "down",
+            slideDirection: css.slideDirectionDown,
         });
     }
 
     private selectMonth = (month: number) => this.setState({
         pickMonth: false,
         month: month,
-        slideDirection:"na"
+        slideDirection: "na"
     });
 
     private createYearArray() {
@@ -99,25 +122,26 @@ export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
     render = () => {
         let menu: JSX.Element[] = [];
         let title;
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const weeks = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
         if (this.state.pickYear) {
             const yearArray = this.createYearArray();
             title = <a onClick={() => this.setState({ pickYear: true })}>{`${yearArray[0]} - ${yearArray[yearArray.length - 1]}`}</a>;
-            menu =
-                yearArray.map((year) =>
-                    <div className={`item year`} onClick={() => this.setState({ year: year, pickYear: false, slideDirection:"na" })}>
-                        <div className="content">
-                            <div className="value">
-                                {year}
-                            </div>
+            menu = yearArray.map((year) =>
+                <div className={`${css.item} ${css.year}`} onClick={() => this.setState({ year: year, pickYear: false, slideDirection: "na" })}>
+                    <div className={css.content}>
+                        <div className={css.value}>
+                            {year}
                         </div>
                     </div>
-                )
+                </div>
+            )
         } else if (this.state.pickMonth) {
             title = <a onClick={() => this.setState({ pickYear: true })}>{this.state.year}</a>;
-            menu = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((day: string, index: number) =>
-                <div className={`item month`} onClick={() => this.selectMonth(index)}>
-                    <div className="content">
-                        <div className="value">
+            menu = months.map((day: string, index: number) =>
+                <div className={`${css.item} ${css.month}`} onClick={() => this.selectMonth(index)}>
+                    <div className={css.content}>
+                        <div className={css.value}>
                             {day}
                         </div>
                     </div>
@@ -129,39 +153,54 @@ export class DateMenu extends React.Component<DateMenuProps, DateTimeState>{
             let days: Date[] = [];
             for (let i = 0; i < 42; i++)
                 days.push(firstDay.addDays(i));
-            menu = days.map((day) =>
-                <div onClick={() => this.selectDate(new Date(day))} className={`item day ${day.getMonth() != this.state.month && "notThisMonth"} ${day.toDateString() === this.state.currentDate.toDateString() && "selectedDay"} ${day.toDateString() === new Date().toDateString() && "today"}`}>
-                    <div className="content">
-                        <div className="value">
+            menu = days.map((day) => {
+                let cssString = `${css.item} ${css.day}`;
+                if (day.getMonth() != this.state.month)
+                    cssString += ` ${css.notThisMonth}`;
+                if (day.toDateString() === this.state.currentDate.toDateString())
+                    cssString +=  ` ${css.selectedDay}`;
+                if (day.toDateString() === new Date().toDateString())
+                    cssString +=  ` ${css.today}`;
+                return <div onClick={() => this.selectDate(new Date(day))} className={cssString}>
+                    <div className={css.content}>
+                        <div className={css.value}>
                             {day.getDate()}
                         </div>
                     </div>
-                </div>)
+                </div>
+            })
         }
         let headers;
         if (!this.state.pickMonth) {
-            headers = <div className="itemWrap">{
-                ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((day) =>
-                    <div className="item header">
+            headers = <div className={css.itemWrap}>{
+                weeks.map((day) =>
+                    <div className={`${css.item} ${css.header}`}>
                         <div>{day}</div>
                     </div>)
             }</div>
         }
+        const pickerType = this.state.pickMonth ? this.state.pickYear ? css.year : css.month : css.day;
         return (
             <Maxify>
-                <div className={"dateMenu " + (this.state.pickMonth ? this.state.pickYear ? "year": "month" : "day")}>
+                <div className={`${css.menu} ${pickerType}`}>
                     {title}
-                    <FontAwesomeIcon className="monthChanger" onClick={this.previous} icon={faChevronUp}></FontAwesomeIcon>
-                    <FontAwesomeIcon className="monthChanger" onClick={this.next} icon={faChevronDown}></FontAwesomeIcon>
+                    <FontAwesomeIcon className={css.monthChanger} onClick={this.previous} icon={faChevronUp}></FontAwesomeIcon>
+                    <FontAwesomeIcon className={css.monthChanger} onClick={this.next} icon={faChevronDown}></FontAwesomeIcon>
                     {headers}
                     <FadeIn>
-                        <OrbBackground className={"calander slideDirection-" + this.state.slideDirection}>
+                        <OrbBackground className={`${css.calander} ${this.state.slideDirection}`}>
                             <TransitionGroup>
                                 <CSSTransition
                                     key={`${this.state.year}-${this.state.month}`}
                                     timeout={300}
-                                    classNames={"slide"}>
-                                    <div className="itemWrap">
+                                    classNames={{
+                                        enter: css.slideEnter,
+                                        enterActive: css.slideEnterActive,
+                                        exit: css.slideExit,
+                                        exitActive: css.slideExitActive,
+
+                                    }}>
+                                    <div className={`${pickerType} ${css.slide} ${css.itemWrap}`}>
                                         {menu}
                                     </div>
                                 </CSSTransition>

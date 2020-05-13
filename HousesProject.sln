@@ -17,6 +17,8 @@ Project("{9092AA53-FB77-4645-B42D-1CCCA6BD08BD}") = "HousesClient", "HousesClien
 EndProject
 Project("{9092AA53-FB77-4645-B42D-1CCCA6BD08BD}") = "HousesClientReact", "HousesClientReact\HousesClientReact.njsproj", "{A580A372-BD64-4B9E-8E44-7533D99DBB55}"
 EndProject
+Project("{9092AA53-FB77-4645-B42D-1CCCA6BD08BD}") = "HousesClientReactNative", "HousesClientReactNative\HousesClientReactNative.njsproj", "{55898181-402A-4D2A-84B1-96D64CCB01BA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +53,10 @@ Global
 		{A580A372-BD64-4B9E-8E44-7533D99DBB55}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A580A372-BD64-4B9E-8E44-7533D99DBB55}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A580A372-BD64-4B9E-8E44-7533D99DBB55}.Release|Any CPU.Build.0 = Release|Any CPU
+		{55898181-402A-4D2A-84B1-96D64CCB01BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55898181-402A-4D2A-84B1-96D64CCB01BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55898181-402A-4D2A-84B1-96D64CCB01BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55898181-402A-4D2A-84B1-96D64CCB01BA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
